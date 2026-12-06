@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKDSE M2 &amp; HKCEE Add. Math: Principle of Mathematical Induction (2000–2026)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --primary: #1d4ed8;
+    --primary-light: #dbeafe;
+    --accent: #0d9488;
+    --accent-light: #ccfbf1;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #1e293b;
+    --surface-2: #0f172a;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-light: #1e3a8a;
+    --accent: #2dd4bf;
+    --accent-light: #134e4a;
+    --warn: #fbbf24;
+    --warn-light: #78350f;
+    --danger: #f87171;
+    --danger-light: #7f1d1d;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Times New Roman", "Segoe UI", -apple-system, BlinkMacSystemFont, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.72;
+    transition: background 0.25s, color 0.25s;
+  }
+  .katex {
+    font-family: "Times New Roman", KaTeX_Main, serif !important;
+    font-size: 1.08em !important;
+  }
+  .ui-sans {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-shadow: var(--shadow);
+  }
+  .brand { font-weight: 800; font-size: 1.08rem; color: var(--primary); }
+  nav.nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  nav.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    background: var(--surface-2);
+  }
+  nav.nav-links a:hover { background: var(--primary); color: #fff; }
+  .controls { display: flex; gap: 0.5rem; align-items: center; }
+  button.btn {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  button.btn:hover { border-color: var(--primary); }
+  button.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    z-index: 1001;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .hero h1 { font-size: 1.85rem; margin-bottom: 0.5rem; }
+  .hero p { color: var(--text-muted); max-width: 920px; font-size: 1.02rem; }
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+  .section-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .badge-teal { background: var(--accent-light); color: var(--accent); }
+  .badge-warn { background: var(--warn-light); color: var(--warn); }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.15rem;
+  }
+  .card h3, .card h4 { margin-bottom: 0.5rem; color: var(--primary); font-size: 1.08rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+  }
+  th { background: var(--surface-2); font-weight: 700; }
+  .lab-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    background: var(--surface-2);
+  }
+  .lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin: 0.85rem 0;
+    padding: 0.75rem;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .lab-controls label { font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+  select, input[type="range"] { accent-color: var(--primary); }
+  select {
+    padding: 0.35rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  svg.diagram {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: block;
+  }
+  svg.diagram-lab {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: block;
+    margin: 0.5rem auto;
+  }
+  .item-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin-bottom: 1.15rem;
+    background: var(--surface);
+  }
+  .q-layout {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  @media (max-width: 840px) {
+    .q-layout { grid-template-columns: 1fr; }
+  }
+  .q-diagram-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    padding: 0.55rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .q-caption {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+    text-align: center;
+    font-style: italic;
+  }
+  .item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+    margin-bottom: 0.55rem;
+  }
+  .toggle-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+  .panel {
+    display: none;
+    margin-top: 0.8rem;
+    padding: 0.95rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+    background: var(--surface-2);
+  }
+  .panel.hint { border-left-color: var(--warn); }
+  .panel.ms { border-left-color: var(--accent); }
+  .panel.open { display: block; }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background: var(--surface-2);
+    border-radius: 8px;
+  }
+  .ms-tag {
+    display: inline-block;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+  }
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 0.35rem 0;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.96rem;
+  }
+  .quiz-opt:hover { background: var(--primary-light); }
+  .quiz-opt.correct { background: var(--accent-light); border-color: var(--accent); font-weight: 700; }
+  .quiz-opt.wrong { background: var(--danger-light); border-color: var(--danger); }
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+  @media print {
+    header.topbar, .toggle-row, .filter-bar { display: none !important; }
+    .panel { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="topbar ui-sans">
+  <div class="brand">HKDSE M2 &amp; HKCEE Add. Math: Mathematical Induction Masterbook</div>
+  <nav class="nav-links">
+    <a href="#notes">1. Revision Notes</a>
+    <a href="#labs">2. Interactive Labs</a>
+    <a href="#examples">3. Graded Examples</a>
+    <a href="#exercises">4. Graded Exercises</a>
+    <a href="#mi-dse">5. HKDSE M2 (2012–2026)</a>
+    <a href="#mi-ce">6. HKCEE Add. Math (2000–2011)</a>
+  </nav>
+  <div class="controls">
+    <button class="btn" id="themeToggle">Dark Mode</button>
+    <button class="btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <span class="badge ui-sans">Principle of Mathematical Induction (MI)</span>
+    <span class="badge badge-teal ui-sans">HKDSE M2 (2012–2026) &amp; HKCEE Add. Math (2000–2011)</span>
+    <h1>Principle of Mathematical Induction: Interactive Masterbook</h1>
+    <p>Comprehensive English edition dedicated exclusively to <strong>Mathematical Induction</strong>, formatted in standard MathType textbook typography ($\displaystyle\sum_{r=1}^{n}$, $\displaystyle\prod_{r=1}^{n}$, $\mathbf{A}^n$, $\mathbf{N}$, $\mathbf{Z}^+$) with 8 interactive exploration labs, graded worked examples and practice exercises with hints and full solutions, and a complete year-by-year archive of past paper questions from HKCEE Additional Mathematics (2000–2011) and HKDSE Mathematics Extended Part Module 2 (2012–2026)—each paired side-by-side with a MathType-styled SVG structural diagram.</p>
+  </section>
+
+  <!-- CHAPTER 1: COMPREHENSIVE REVISION NOTES -->
+  <section class="section" id="notes">
+    <div class="section-header">
+      <h2>Chapter 1: Comprehensive Revision Notes on Mathematical Induction</h2>
+      <span class="badge ui-sans">Standard MathType Notation</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1.1 First Principle of Mathematical Induction</h3>
+        <p>Let $P(n)$ be a proposition defined for all integers $n \ge n_0$ (typically $n_0 = 1$). To prove $P(n)$ is true for all integers $n \ge n_0$:</p>
+        <ol style="margin-left:1.35rem; margin-top:0.4rem;">
+          <li><strong>Base Step:</strong> Verify explicitly that $P(n_0)$ is true by evaluating $\text{L.H.S.}$ and $\text{R.H.S.}$ separately and showing $\text{L.H.S.} = \text{R.H.S.}$</li>
+          <li><strong>Inductive Hypothesis:</strong> Assume $P(k)$ is true for <em>some</em> positive integer $k \ge n_0$. (Never write "for all $k$".)</li>
+          <li><strong>Inductive Step:</strong> Using the assumption $P(k)$, prove that $P(k+1)$ is true. Clearly state <em>"(by induction assumption)"</em> at the substitution step.</li>
+          <li><strong>Conclusion:</strong> State formally: <em>"By the principle of mathematical induction, $P(n)$ is true for all positive integers $n \ge n_0$."</em></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>1.2 Six Core Archetypes of Mathematical Induction</h3>
+        <table>
+          <thead>
+            <tr><th>Archetype</th><th>Target Structure</th><th>Inductive Step Strategy</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Summation Series</strong></td><td>$\displaystyle\sum_{r=1}^{n} f(r) = S(n)$</td><td>Split $\displaystyle\sum_{r=1}^{k+1} f(r) = \sum_{r=1}^{k} f(r) + f(k+1)$, substitute $S(k)$, and factorize.</td></tr>
+            <tr><td><strong>Product Identities</strong></td><td>$\displaystyle\prod_{r=1}^{n} g(r) = P(n)$</td><td>Write $\displaystyle\prod_{r=1}^{k+1} g(r) = \left(\prod_{r=1}^{k} g(r)\right) g(k+1)$ and simplify algebraically.</td></tr>
+            <tr><td><strong>Divisibility</strong></td><td>$d \mid F(n)$</td><td>Express $F(k+1) - c\,F(k)$ as a multiple of $d$, where $F(k) = dM$ ($M \in \mathbf{Z}$).</td></tr>
+            <tr><td><strong>Matrix Powers</strong></td><td>$\mathbf{A}^n = \mathbf{M}(n)$</td><td>Compute $\mathbf{A}^{k+1} = \mathbf{A}^k \mathbf{A}$ (or $\mathbf{A}\mathbf{A}^k$) using matrix multiplication.</td></tr>
+            <tr><td><strong>Trigonometry</strong></td><td>$\displaystyle\sum_{r=1}^{n} \sin(ar+b)$</td><td>Combine with common denominator and apply product-to-sum identities.</td></tr>
+            <tr><td><strong>Calculus / Recurrence</strong></td><td>$\dfrac{\mathrm{d}^n y}{\mathrm{d}x^n}$ or $u_{n+2}$</td><td>Differentiate $P(k)$ once, or verify $P(1), P(2)$ for two-step recurrences.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>1.3 Second Principle (Strong Induction) &amp; Step Variants</h3>
+        <ul style="margin-left:1.35rem;">
+          <li><strong>Two-Step Recurrence Induction:</strong> For sequences defined by $u_{n+2} = a u_{n+1} + b u_n$, verify <em>both</em> $P(1)$ and $P(2)$ in the Base Step, assume $P(k)$ and $P(k+1)$ hold for some $k \ge 1$, and deduce $P(k+2)$.</li>
+          <li><strong>Strong Mathematical Induction:</strong> Assume $P(n_0), P(n_0+1), \dots, P(k)$ are all true for some $k \ge n_0$, then prove $P(k+1)$.</li>
+          <li><strong>Even / Odd Step Induction:</strong> Verify $P(1)$ (or $P(2)$), assume $P(k)$, and prove $P(k+2)$ to establish the statement for all odd (or even) positive integers.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>1.4 HKEAA Marking Scheme Rules &amp; Common Pitfalls</h3>
+        <ul style="margin-left:1.35rem;">
+          <li><strong>No Circular Reasoning:</strong> Never start with $\text{L.H.S.}_{k+1} = \text{R.H.S.}_{k+1}$ and manipulate both sides simultaneously. Always transform $\text{L.H.S.}_{k+1}$ strictly into $\text{R.H.S.}_{k+1}$.</li>
+          <li><strong>Explicit Induction Assumption Usage:</strong> The 1M method mark for the inductive step is awarded only when the hypothesis $P(k)$ is visibly substituted and used.</li>
+          <li><strong>Integer Closure in Divisibility:</strong> When proving $d \mid F(k+1)$, explicitly state that the quotient expression is an integer (e.g., <em>"where $5M - 2k + 1$ is an integer"</em>).</li>
+          <li><strong>Conclusion Mark (1A):</strong> Awarded only if all preceding steps (Base Step, Hypothesis, Inductive Step) are completely correct.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2: INTERACTIVE EXPLORATION LABS (ALL MI) -->
+  <section class="section" id="labs">
+    <div class="section-header">
+      <h2>Chapter 2: Interactive Mathematical Induction Exploration Labs</h2>
+      <span class="badge badge-teal ui-sans">8 Dynamic Interactive Tools</span>
+    </div>
+
+    <!-- LAB 2.1: DOMINO CHAIN REACTION -->
+    <div class="lab-box">
+      <h3>Lab 2.1: Domino Chain Reaction &amp; Logical Validity Simulator</h3>
+      <p>Explore why <strong>both</strong> the Base Step $P(n_0)$ and the Inductive Step $\forall k \ge n_0,\; P(k) \implies P(k+1)$ are indispensable. Toggle each condition or break a link at $k$ and trigger the induction wave.</p>
+      <div class="lab-controls ui-sans">
+        <label><input type="checkbox" id="lab1Base" checked> Base Case $P(1)$ is True</label>
+        <label><input type="checkbox" id="lab1Step" checked> Inductive Step $P(k) \Rightarrow P(k+1)$ holds</label>
+        <label>Break Link at $k =$:
+          <select id="lab1Break">
+            <option value="0">None (Unbroken Chain)</option>
+            <option value="3">k = 3 (P(3) ⇏ P(4))</option>
+            <option value="5">k = 5 (P(5) ⇏ P(6))</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" id="lab1Run">Trigger Induction Wave</button>
+      </div>
+      <svg id="svgLab1" class="diagram-lab" viewBox="0 0 520 175"></svg>
+      <p id="lab1Verdict" style="text-align:center; font-weight:600; margin-top:0.4rem;"></p>
+    </div>
+
+    <!-- LAB 2.2: VISUAL GEOMETRIC PROOF OF SUMMATION IDENTITIES -->
+    <div class="lab-box">
+      <h3>Lab 2.2: Visual Geometric Induction Explorer ($\sum (2k-1)$, $\sum k$, $\sum k^2$)</h3>
+      <p>Adjust $n$ from $1$ to $8$ to inspect how adding the $(k+1)$-th geometric layer transforms the configuration from $P(k)$ to $P(k+1)$.</p>
+      <div class="lab-controls ui-sans">
+        <label>Series Identity:
+          <select id="lab2Series">
+            <option value="odd">1 + 3 + 5 + … + (2n − 1) = n²</option>
+            <option value="tri">1 + 2 + 3 + … + n = n(n + 1)/2</option>
+            <option value="sq">1² + 2² + 3² + … + n² = n(n + 1)(2n + 1)/6</option>
+          </select>
+        </label>
+        <label>Step $n$: <input type="range" id="lab2N" min="1" max="8" step="1" value="4"><span id="lab2NVal">4</span></label>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <svg id="svgLab2" class="diagram-lab" viewBox="0 0 360 240"></svg>
+        <div id="lab2Algebra" class="card"></div>
+      </div>
+    </div>
+
+    <!-- LAB 2.3: STEP-BY-STEP INDUCTIVE PROOF INSPECTOR -->
+    <div class="lab-box">
+      <h3>Lab 2.3: Step-by-Step Inductive Proof Inspector</h3>
+      <p>Select a classic HKDSE M2 induction archetype and step sequentially through Base Case, Inductive Hypothesis, Substitution, Factorization, and Conclusion.</p>
+      <div class="lab-controls ui-sans">
+        <label>Problem Archetype:
+          <select id="lab3Archetype">
+            <option value="sum">Summation: ∑_{r=1}^n r(r + 1) = n(n + 1)(n + 2)/3</option>
+            <option value="div">Divisibility: 7^n + 3n − 1 is divisible by 9</option>
+            <option value="mat">Matrix Power: [[2, 1], [0, 1]]^n = [[2^n, 2^n − 1], [0, 1]]</option>
+            <option value="trig">Trigonometry: ∑_{r=1}^n cos(2r − 1)θ = sin(2nθ) / (2 sin θ)</option>
+          </select>
+        </label>
+        <label>Reveal up to Stage: <input type="range" id="lab3Stage" min="1" max="5" step="1" value="5"><span id="lab3StageVal">5 / 5</span></label>
+      </div>
+      <div id="lab3Output" class="card"></div>
+    </div>
+
+    <!-- LAB 2.4: DIVISIBILITY MODULAR VERIFIER -->
+    <div class="lab-box">
+      <h3>Lab 2.4: Divisibility Induction &amp; Remainder Multiplier Explorer</h3>
+      <p>Verify $F(n)$ for $n = 1, 2, \dots, 5$ and examine the exact algebraic decomposition $F(k+1) - c\,F(k) = d \cdot Q(k)$ used in HKDSE M2 divisibility proofs.</p>
+      <div class="lab-controls ui-sans">
+        <label>Expression $F(n)$ &amp; Divisor $d$:
+          <select id="lab4Div">
+            <option value="9">F(n) = 7^n + 3n − 1,  d = 9</option>
+            <option value="8">F(n) = 3^(2n) − 1,  d = 8</option>
+            <option value="13">F(n) = 4^(2n+1) + 3^(n+2),  d = 13</option>
+            <option value="6">F(n) = n³ + 5n,  d = 6</option>
+          </select>
+        </label>
+      </div>
+      <div id="lab4Output"></div>
+    </div>
+
+    <!-- LAB 2.5: MATRIX POWER INDUCTION EXPLORER -->
+    <div class="lab-box">
+      <h3>Lab 2.5: Matrix Power Induction Explorer ($\mathbf{A}^n$)</h3>
+      <p>Adjust exponent $n$ for $\mathbf{A} = \begin{pmatrix} 3 & -4 \\ 1 & -1 \end{pmatrix}$ to verify $\mathbf{A}^n = \begin{pmatrix} 2n+1 & -4n \\ n & 1-2n \end{pmatrix}$ and inspect the inductive matrix product $\mathbf{A}^{k+1} = \mathbf{A}^k \mathbf{A}$.</p>
+      <div class="lab-controls ui-sans">
+        <label>Exponent $n$: <input type="range" id="lab5N" min="1" max="7" step="1" value="3"><span id="lab5NVal">3</span></label>
+      </div>
+      <div id="lab5Output" class="card"></div>
+    </div>
+
+    <!-- LAB 2.6: TWO-STEP RECURRENCE & STRONG INDUCTION SIMULATOR -->
+    <div class="lab-box">
+      <h3>Lab 2.6: Two-Step Recurrence &amp; Strong Induction Simulator</h3>
+      <p>Explore second-order linear recurrences $a_{n+2} = p a_{n+1} + q a_n$ where <strong>two</strong> base cases ($n = 1$ and $n = 2$) are required before deriving $P(k+2)$ from $P(k)$ and $P(k+1)$.</p>
+      <div class="lab-controls ui-sans">
+        <label>Recurrence System:
+          <select id="lab6Rec">
+            <option value="r1">a_{n+2} = 3a_{n+1} − 2a_n,  a₁ = 3, a₂ = 5  ⇒  a_n = 2^n + 1</option>
+            <option value="r2">a_{n+2} = 5a_{n+1} − 6a_n,  a₁ = 5, a₂ = 13  ⇒  a_n = 2^n + 3^n</option>
+            <option value="r3">a_{n+2} = 4a_{n+1} − 4a_n,  a₁ = 2, a₂ = 8  ⇒  a_n = n · 2^n</option>
+          </select>
+        </label>
+        <label>Index $k$: <input type="range" id="lab6K" min="1" max="6" step="1" value="3"><span id="lab6KVal">3</span></label>
+      </div>
+      <div id="lab6Output" class="card"></div>
+    </div>
+
+    <!-- LAB 2.7: POLYNOMIAL CLOSED-FORM FORMULA DISCOVERY -->
+    <div class="lab-box">
+      <h3>Lab 2.7: Series Closed-Form Conjecture &amp; Inductive Verification Lab</h3>
+      <p>Inspect partial sums $S(n) = \displaystyle\sum_{r=1}^{n} f(r)$ for $n = 1, 2, 3, 4$, formulate the closed-form polynomial conjecture $S(n)$, and verify the inductive step $S(k) + f(k+1) = S(k+1)$.</p>
+      <div class="lab-controls ui-sans">
+        <label>General Term $f(r)$:
+          <select id="lab7Series">
+            <option value="f1">f(r) = r(r + 1)(r + 2)</option>
+            <option value="f2">f(r) = (2r − 1)²</option>
+            <option value="f3">f(r) = r · 2^r</option>
+            <option value="f4">f(r) = 1 / [r(r + 1)(r + 2)]</option>
+          </select>
+        </label>
+      </div>
+      <div id="lab7Output" class="card"></div>
+    </div>
+
+    <!-- LAB 2.8: INTERACTIVE EXAM PITFALL DIAGNOSTIC -->
+    <div class="lab-box">
+      <h3>Lab 2.8: Interactive HKDSE M2 Mathematical Induction Pitfall Diagnostic</h3>
+      <p>Diagnose subtle logical and presentation errors that cost method and accuracy marks in HKDSE M2 Mathematical Induction proofs.</p>
+      <div id="lab8Quiz"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: GRADED EXAMPLES -->
+  <section class="section" id="examples">
+    <div class="section-header">
+      <h2>Chapter 3: Graded Worked Examples on Mathematical Induction (Level 1 – Level 3)</h2>
+      <span class="badge ui-sans">Hints, Full Solutions &amp; SVG Diagrams</span>
+    </div>
+    <div id="examplesContainer"></div>
+  </section>
+
+  <!-- CHAPTER 4: GRADED EXERCISES -->
+  <section class="section" id="exercises">
+    <div class="section-header">
+      <h2>Chapter 4: Graded Practice Exercises on Mathematical Induction (Level 1 – Level 3)</h2>
+      <span class="badge badge-warn ui-sans">Hints, Full Solutions &amp; SVG Diagrams</span>
+    </div>
+    <div id="exercisesContainer"></div>
+  </section>
+
+  <!-- CHAPTER 5: HKDSE M2 MATHEMATICAL INDUCTION (2012-2026 YEAR-BY-YEAR) -->
+  <section class="section" id="mi-dse">
+    <div class="section-header">
+      <h2>Chapter 5: HKDSE M2 Past Papers — Mathematical Induction (2012–2026 Year-by-Year)</h2>
+      <span class="badge ui-sans">2012 – 2026 Complete Archive</span>
+    </div>
+    <div class="filter-bar ui-sans">
+      <label>Filter by Year:
+        <select id="dseYearFilter"><option value="ALL">All Years (2012–2026)</option></select>
+      </label>
+      <label>Filter by MI Type:
+        <select id="dseTagFilter">
+          <option value="ALL">All MI Archetypes</option>
+          <option value="Summation">Summation / Series</option>
+          <option value="Divisibility">Divisibility</option>
+          <option value="Matrix">Matrix Powers</option>
+          <option value="Trig">Trigonometric MI</option>
+          <option value="Calculus">Calculus / Recurrence / Deduction</option>
+        </select>
+      </label>
+    </div>
+    <div id="dseContainer"></div>
+  </section>
+
+  <!-- CHAPTER 6: HKCEE ADDITIONAL MATHEMATICS MATHEMATICAL INDUCTION (2000-2011 YEAR-BY-YEAR) -->
+  <section class="section" id="mi-ce">
+    <div class="section-header">
+      <h2>Chapter 6: HKCEE Additional Mathematics Past Papers — Mathematical Induction (2000–2011 Year-by-Year)</h2>
+      <span class="badge badge-teal ui-sans">2000 – 2011 Complete Archive</span>
+    </div>
+    <div class="filter-bar ui-sans">
+      <label>Filter by Year:
+        <select id="ceYearFilter"><option value="ALL">All Years (2000–2011)</option></select>
+      </label>
+    </div>
+    <div id="ceContainer"></div>
+  </section>
+</div>
+
+<footer class="ui-sans">
+  HKDSE M2 &amp; HKCEE Additional Mathematics Masterbook · Principle of Mathematical Induction (2000–2026) · Standard MathType &amp; SVG Edition
+</footer>
+
+<script>
+// ==================== MATHTYPE-STANDARD SVG DIAGRAM HELPERS ====================
+function mtText(x, y, text, opts = {}) {
+  const anchor = opts.anchor || "middle";
+  const size = opts.size || 13.5;
+  const fill = opts.fill || "#0f172a";
+  const weight = opts.weight || "normal";
+  const uprightTokens = new Set([
+    "sin", "cos", "tan", "sec", "csc", "cot", "ln", "log", "lim", "e", "d",
+    "dx", "Base", "Step", "Assume", "Prove", "True", "for", "all",
+    "det", "and", "or", "is", "by", "odd", "even", "divisible",
+    "L", "H", "S", "R", "Factor", "Split", "Add", "Multiply", "Apply", "Deduce"
+  ]);
+  const formatted = text.replace(/([a-zA-Zθ]+)/g, (m) => {
+    if (uprightTokens.has(m)) {
+      return `<tspan font-style="normal">${m}</tspan>`;
+    }
+    return `<tspan font-style="italic">${m}</tspan>`;
+  });
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Times New Roman, serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${formatted}</text>`;
+}
+
+function svgMIChain(baseLabel, hypLabel, stepLabel) {
+  return `<svg class="diagram" viewBox="0 0 330 190" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="12" width="302" height="44" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    ${mtText(165, 39, baseLabel, { size: 13.2, fill: "#1e3a8a" })}
+    <path d="M 165 56 L 165 73" stroke="#0d9488" stroke-width="1.6"/>
+    <polygon points="161,71 169,71 165,78" fill="#0d9488"/>
+    <rect x="14" y="79" width="302" height="44" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    ${mtText(165, 106, hypLabel, { size: 13.2, fill: "#92400e" })}
+    <path d="M 165 123 L 165 138" stroke="#0d9488" stroke-width="1.6"/>
+    <polygon points="161,136 169,136 165,143" fill="#0d9488"/>
+    <rect x="14" y="144" width="302" height="36" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+    ${mtText(165, 167, stepLabel, { size: 13.0, fill: "#134e4a" })}
+  </svg>`;
+}
+
+function svgDivBox(topLine, midLine, botLine) {
+  return `<svg class="diagram" viewBox="0 0 330 190" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="14" width="302" height="46" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+    ${mtText(165, 42, topLine, { size: 13.2, fill: "#134e4a" })}
+    <rect x="14" y="72" width="302" height="48" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    ${mtText(165, 101, midLine, { size: 13.2, fill: "#1e3a8a" })}
+    <rect x="14" y="132" width="302" height="44" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    ${mtText(165, 159, botLine, { size: 13.0, fill: "#92400e" })}
+  </svg>`;
+}
+
+function svgMatrixBox(matA, matK, matK1) {
+  return `<svg class="diagram" viewBox="0 0 330 190" xmlns="http://www.w3.org/2000/svg">
+    <rect x="12" y="14" width="144" height="72" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    ${mtText(84, 38, "Base / Matrix A", { size: 12.5, fill: "#1d4ed8", weight: "bold" })}
+    ${mtText(84, 66, matA, { size: 13.0, fill: "#0f172a" })}
+    <rect x="174" y="14" width="144" height="72" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    ${mtText(246, 38, "Assume P(k)", { size: 12.5, fill: "#d97706", weight: "bold" })}
+    ${mtText(246, 66, matK, { size: 13.0, fill: "#0f172a" })}
+    <rect x="12" y="102" width="306" height="72" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+    ${mtText(165, 128, "Inductive Step: A^(k+1) = A^k · A", { size: 13.0, fill: "#0d9488", weight: "bold" })}
+    ${mtText(165, 156, matK1, { size: 13.0, fill: "#134e4a" })}
+  </svg>`;
+}
+
+function svgTrigWaveMI(topTitle, bottomFormula) {
+  return `<svg class="diagram" viewBox="0 0 330 190" xmlns="http://www.w3.org/2000/svg">
+    <line x1="28" y1="98" x2="304" y2="98" stroke="#475569" stroke-width="1.2"/>
+    <line x1="44" y1="26" x2="44" y2="152" stroke="#475569" stroke-width="1.2"/>
+    <path d="M 44 98 Q 84 36, 124 98 T 204 98 T 284 98" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    <path d="M 44 98 Q 64 54, 84 98 T 124 98 T 164 98 T 204 98 T 244 98 T 284 98" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="4,3"/>
+    ${mtText(165, 19, topTitle, { size: 13.0, fill: "#1e3a8a" })}
+    ${mtText(165, 176, bottomFormula, { size: 12.5, fill: "#0d9488" })}
+  </svg>`;
+}
+
+// ==================== CHAPTER 3: GRADED EXAMPLES ====================
+const examplesData = [
+  {
+    id: "Example 3.1",
+    level: "Level 1 · Summation Identity",
+    title: "Finite Product-Term Series by Mathematical Induction",
+    question: "Prove, by mathematical induction, that<br>$$\\sum_{r=1}^{n} r(2r + 1) = \\frac{n(n + 1)(4n + 5)}{6}$$<br>for all positive integers $n$.",
+    hint: "For $n = k + 1$, separate the $(k+1)$-th term $(k+1)(2k+3)$ from the first $k$ terms, then factor out $\\dfrac{k+1}{6}$.",
+    svg: svgMIChain("Base (n = 1): L.H.S. = 3 = R.H.S.", "Assume ∑_{r=1}^k r(2r+1) = k(k+1)(4k+5)/6", "Factor (k+1)/6: (k+1)(k+2)(4k+9)/6"),
+    caption: "Fig. 3.1: Inductive factorization pipeline for ∑ r(2r+1).",
+    solution: `Let $P(n)$ be the proposition "$\\displaystyle\\sum_{r=1}^{n} r(2r + 1) = \\frac{n(n + 1)(4n + 5)}{6}$".<br>
+    <strong>1. Base Step:</strong> For $n = 1$,<br>
+    $\\text{L.H.S.} = 1(2(1) + 1) = 3$, and $\\text{R.H.S.} = \\dfrac{1(2)(9)}{6} = 3$.<br>
+    Since $\\text{L.H.S.} = \\text{R.H.S.}$, $P(1)$ is true.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $P(k)$ is true for some positive integer $k$, i.e.,<br>
+    $$\\sum_{r=1}^{k} r(2r + 1) = \\frac{k(k + 1)(4k + 5)}{6}$$
+    <strong>3. Inductive Step:</strong> For $n = k + 1$,<br>
+    $$\\begin{aligned}
+    \\text{L.H.S.} &= \\sum_{r=1}^{k} r(2r + 1) + (k + 1)(2k + 3) \\\\
+    &= \\frac{k(k + 1)(4k + 5)}{6} + (k + 1)(2k + 3) \\quad (\\text{by induction assumption}) \\\\
+    &= \\frac{k + 1}{6}\\big[k(4k + 5) + 6(2k + 3)\\big] \\\\
+    &= \\frac{k + 1}{6}(4k^2 + 17k + 18) \\\\
+    &= \\frac{(k + 1)(k + 2)(4k + 9)}{6} = \\frac{(k + 1)\\big((k + 1) + 1\\big)\\big(4(k + 1) + 5\\big)}{6} = \\text{R.H.S.}
+    \\end{aligned}$$
+    Thus $P(k + 1)$ is true whenever $P(k)$ is true.<br>
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, $P(n)$ is true for all positive integers $n$.`
+  },
+  {
+    id: "Example 3.2",
+    level: "Level 2 · Exponential Divisibility",
+    title: "Divisibility of Exponential-Linear Expression",
+    question: "Prove, by mathematical induction, that $5^n + 12n - 1$ is divisible by $16$ for all positive integers $n$.",
+    hint: "Assume $5^k + 12k - 1 = 16M$ for some integer $M$, so $5^k = 16M - 12k + 1$. Substitute this into $5^{k+1} + 12(k+1) - 1$.",
+    svg: svgDivBox("Base (n = 1): 5¹ + 12(1) − 1 = 16 = 16(1)", "Assume 5^k + 12k − 1 = 16M  (M ∈ Z)", "F(k+1) = 5(16M − 12k + 1) + 12k + 11 = 16(5M − 3k + 1)"),
+    caption: "Fig. 3.2: Algebraic isolation of the induction hypothesis in divisibility.",
+    solution: `<strong>1. Base Step:</strong> When $n = 1$, $5^1 + 12(1) - 1 = 16 = 16(1)$, which is divisible by $16$. Thus $P(1)$ is true.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $5^k + 12k - 1 = 16M$ for some positive integer $k$ and some integer $M$.<br>
+    <strong>3. Inductive Step:</strong> When $n = k + 1$,<br>
+    $$\\begin{aligned}
+    5^{k+1} + 12(k + 1) - 1 &= 5(5^k) + 12k + 11 \\\\
+    &= 5(16M - 12k + 1) + 12k + 11 \\quad (\\text{by induction assumption}) \\\\
+    &= 80M - 48k + 16 \\\\
+    &= 16(5M - 3k + 1)
+    \\end{aligned}$$
+    Since $M$ and $k$ are integers, $5M - 3k + 1$ is an integer, so $5^{k+1} + 12(k + 1) - 1$ is divisible by $16$.<br>
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, $5^n + 12n - 1$ is divisible by $16$ for all positive integers $n$.`
+  },
+  {
+    id: "Example 3.3",
+    level: "Level 2 · Trigonometric Series & Telescoping",
+    title: "Trigonometric Summation via Product-to-Sum Identity",
+    question: "Prove, by mathematical induction, that<br>$$\\sum_{r=1}^{n} \\sin(2r - 1)\\theta = \\frac{\\sin^2 n\\theta}{\\sin\\theta}$$<br>for all positive integers $n$, where $\\sin\\theta \\ne 0$.",
+    hint: "In the inductive step, combine $\\dfrac{\\sin^2 k\\theta}{\\sin\\theta} + \\sin(2k+1)\\theta$ over a common denominator and apply $2\\sin A\\sin B = \\cos(A - B) - \\cos(A + B)$.",
+    svg: svgTrigWaveMI("∑_{r=1}^n sin(2r−1)θ = sin²(nθ) / sin θ", "2 sin θ sin(2k+1)θ = cos 2kθ − cos 2(k+1)θ"),
+    caption: "Fig. 3.3: Product-to-sum cancellation in trigonometric induction.",
+    solution: `<strong>1. Base Step:</strong> For $n = 1$, $\\text{L.H.S.} = \\sin\\theta$ and $\\text{R.H.S.} = \\dfrac{\\sin^2\\theta}{\\sin\\theta} = \\sin\\theta$. Hence $P(1)$ is true.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $\\displaystyle\\sum_{r=1}^{k} \\sin(2r - 1)\\theta = \\frac{\\sin^2 k\\theta}{\\sin\\theta}$ for some positive integer $k$.<br>
+    <strong>3. Inductive Step:</strong> For $n = k + 1$,<br>
+    $$\\begin{aligned}
+    \\text{L.H.S.} &= \\frac{\\sin^2 k\\theta}{\\sin\\theta} + \\sin(2k + 1)\\theta \\\\
+    &= \\frac{2\\sin^2 k\\theta + 2\\sin\\theta\\sin(2k + 1)\\theta}{2\\sin\\theta} \\\\
+    &= \\frac{(1 - \\cos 2k\\theta) + \\big(\\cos 2k\\theta - \\cos 2(k + 1)\\theta\\big)}{2\\sin\\theta} \\\\
+    &= \\frac{1 - \\cos 2(k + 1)\\theta}{2\\sin\\theta} = \\frac{2\\sin^2(k + 1)\\theta}{2\\sin\\theta} = \\frac{\\sin^2(k + 1)\\theta}{\\sin\\theta} = \\text{R.H.S.}
+    \\end{aligned}$$
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, the identity holds for all positive integers $n$.`
+  },
+  {
+    id: "Example 3.4",
+    level: "Level 3 · Higher-Order Derivative Induction (Leibniz)",
+    title: "n-th Derivative Formula by Mathematical Induction",
+    question: "Let $y = x e^{2x}$. Prove, by mathematical induction, that<br>$$\\frac{\\mathrm{d}^n y}{\\mathrm{d}x^n} = 2^{n-1}(2x + n)e^{2x}$$<br>for all positive integers $n$.",
+    hint: "In the inductive step, differentiate $\\dfrac{\\mathrm{d}^k y}{\\mathrm{d}x^k} = 2^{k-1}(2x + k)e^{2x}$ once with respect to $x$ using the product rule.",
+    svg: svgMIChain("Base (n = 1): dy/dx = (2x + 1)e^(2x)", "Assume d^k y / dx^k = 2^(k−1)(2x + k)e^(2x)", "Differentiate once: 2^k(2x + k + 1)e^(2x)"),
+    caption: "Fig. 3.4: Successive differentiation inductive step for y = x e^(2x).",
+    solution: `<strong>1. Base Step:</strong> For $n = 1$, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 1\\cdot e^{2x} + x(2e^{2x}) = (2x + 1)e^{2x}$, and $\\text{R.H.S.} = 2^0(2x + 1)e^{2x} = (2x + 1)e^{2x}$. True for $n = 1$.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $\\dfrac{\\mathrm{d}^k y}{\\mathrm{d}x^k} = 2^{k-1}(2x + k)e^{2x}$ for some positive integer $k$.<br>
+    <strong>3. Inductive Step:</strong> Differentiating both sides with respect to $x$ for $n = k + 1$:<br>
+    $$\\begin{aligned}
+    \\frac{\\mathrm{d}^{k+1} y}{\\mathrm{d}x^{k+1}} &= \\frac{\\mathrm{d}}{\\mathrm{d}x}\\Big[2^{k-1}(2x + k)e^{2x}\\Big] \\\\
+    &= 2^{k-1}\\Big[2e^{2x} + (2x + k)(2e^{2x})\\Big] \\\\
+    &= 2^k(2x + k + 1)e^{2x} = 2^{(k+1)-1}\\big(2x + (k + 1)\\big)e^{2x}
+    \\end{aligned}$$
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, the formula holds for all positive integers $n$.`
+  }
+];
+
+// ==================== CHAPTER 4: GRADED EXERCISES ====================
+const exercisesData = [
+  {
+    id: "Exercise 4.1", level: "Level 1 · Fractional Series Induction",
+    question: "Prove, by mathematical induction, that<br>$$\\frac{1}{1 \\times 4} + \\frac{1}{4 \\times 7} + \\frac{1}{7 \\times 10} + \\cdots + \\frac{1}{(3n - 2)(3n + 1)} = \\frac{n}{3n + 1}$$<br>for all positive integers $n$.",
+    hint: "In the inductive step, add $\\dfrac{1}{(3k+1)(3k+4)}$ to $\\dfrac{k}{3k+1}$ and factorize the quadratic numerator $3k^2 + 4k + 1$.",
+    svg: svgMIChain("Base (n = 1): 1 / (1×4) = 1 / 4", "Assume S_k = k / (3k + 1)", "S_{k+1} = (3k² + 4k + 1) / [(3k+1)(3k+4)] = (k+1)/(3k+4)"),
+    caption: "Fig. 4.1: Telescoping rational series induction.",
+    solution: `<strong>1. Base Step:</strong> For $n = 1$, $\\text{L.H.S.} = \\dfrac{1}{1 \\times 4} = \\dfrac{1}{4}$ and $\\text{R.H.S.} = \\dfrac{1}{3(1)+1} = \\dfrac{1}{4}$. So $P(1)$ is true.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $\\displaystyle\\sum_{r=1}^{k} \\frac{1}{(3r-2)(3r+1)} = \\frac{k}{3k+1}$ for some $k \\in \\mathbf{Z}^+$.<br>
+    <strong>3. Inductive Step:</strong> For $n = k + 1$,<br>
+    $\\text{L.H.S.} = \\dfrac{k}{3k+1} + \\dfrac{1}{(3k+1)(3k+4)} = \\dfrac{3k^2 + 4k + 1}{(3k+1)(3k+4)} = \\dfrac{(3k+1)(k+1)}{(3k+1)(3k+4)} = \\dfrac{k+1}{3(k+1)+1} = \\text{R.H.S.}$<br>
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, $P(n)$ is true for all positive integers $n$.`
+  },
+  {
+    id: "Exercise 4.2", level: "Level 1 · Trigonometric Product Induction",
+    question: "Prove, by mathematical induction, that<br>$$\\cos\\theta \\cos 2\\theta \\cos 4\\theta \\cdots \\cos(2^{n-1}\\theta) = \\frac{\\sin(2^n\\theta)}{2^n \\sin\\theta}$$<br>for all positive integers $n$, where $\\sin\\theta \\ne 0$.",
+    hint: "Multiply $\\dfrac{\\sin(2^k\\theta)}{2^k\\sin\\theta}$ by $\\cos(2^k\\theta)$ and apply the double-angle identity $\\sin 2A = 2\\sin A\\cos A$.",
+    svg: svgMIChain("Base (n = 1): cos θ = sin 2θ / (2 sin θ)", "Assume P_k = sin(2^k θ) / (2^k sin θ)", "Multiply by cos(2^k θ) ⇒ sin(2^{k+1} θ) / (2^{k+1} sin θ)"),
+    caption: "Fig. 4.2: Repeated double-angle product induction.",
+    solution: `<strong>1. Base Step:</strong> When $n = 1$, $\\text{L.H.S.} = \\cos\\theta$, $\\text{R.H.S.} = \\dfrac{\\sin 2\\theta}{2\\sin\\theta} = \\dfrac{2\\sin\\theta\\cos\\theta}{2\\sin\\theta} = \\cos\\theta$. True for $n=1$.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $\\displaystyle\\prod_{r=1}^{k} \\cos(2^{r-1}\\theta) = \\frac{\\sin(2^k\\theta)}{2^k\\sin\\theta}$ for some $k \\in \\mathbf{Z}^+$.<br>
+    <strong>3. Inductive Step:</strong> When $n = k + 1$,<br>
+    $\\text{L.H.S.} = \\dfrac{\\sin(2^k\\theta)}{2^k\\sin\\theta}\\cdot\\cos(2^k\\theta) = \\dfrac{2\\sin(2^k\\theta)\\cos(2^k\\theta)}{2^{k+1}\\sin\\theta} = \\dfrac{\\sin(2^{k+1}\\theta)}{2^{k+1}\\sin\\theta} = \\text{R.H.S.}$<br>
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, the statement holds for all positive integers $n$.`
+  },
+  {
+    id: "Exercise 4.3", level: "Level 2 · Divisibility Induction",
+    question: "Prove, by mathematical induction, that $3^{2n+2} - 8n - 9$ is divisible by $64$ for all positive integers $n$.",
+    hint: "Assume $3^{2k+2} - 8k - 9 = 64M$ ($M \\in \\mathbf{Z}$), so $3^{2k+2} = 64M + 8k + 9$. Note $3^{2(k+1)+2} = 9 \\cdot 3^{2k+2}$.",
+    svg: svgDivBox("Base (n = 1): 3⁴ − 8 − 9 = 64 = 64 × 1", "Assume 3^(2k+2) − 8k − 9 = 64M", "F(k+1) = 9(64M + 8k + 9) − 8k − 17 = 64(9M + k + 1)"),
+    caption: "Fig. 4.3: Divisibility by 64 via scalar multiplier 9.",
+    solution: `<strong>1. Base Step:</strong> When $n = 1$, $3^4 - 8(1) - 9 = 81 - 17 = 64 = 64(1)$, which is divisible by $64$.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $3^{2k+2} - 8k - 9 = 64M$ for some $k \\in \\mathbf{Z}^+$ and $M \\in \\mathbf{Z}$.<br>
+    <strong>3. Inductive Step:</strong> When $n = k + 1$,<br>
+    $3^{2k+4} - 8(k+1) - 9 = 9(3^{2k+2}) - 8k - 17 = 9(64M + 8k + 9) - 8k - 17 = 576M + 64k + 64 = 64(9M + k + 1)$.<br>
+    Since $9M + k + 1$ is an integer, $3^{2(k+1)+2} - 8(k+1) - 9$ is divisible by $64$.<br>
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, $3^{2n+2} - 8n - 9$ is divisible by $64$ for all $n \\in \\mathbf{Z}^+$.`
+  },
+  {
+    id: "Exercise 4.4", level: "Level 2 · Matrix Power Induction",
+    question: "Let $\\mathbf{A} = \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix}$. Prove, by mathematical induction, that $\\mathbf{A}^n = \\begin{pmatrix} 1 & 3^n - 1 \\\\ 0 & 3^n \\end{pmatrix}$ for all positive integers $n$.",
+    hint: "Compute $\\mathbf{A}^{k+1} = \\mathbf{A}^k \\mathbf{A} = \\begin{pmatrix} 1 & 3^k - 1 \\\\ 0 & 3^k \\end{pmatrix} \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix}$.",
+    svg: svgMatrixBox("A = [[1, 2], [0, 3]]", "A^k = [[1, 3^k − 1], [0, 3^k]]", "Entry (1,2): 1·2 + (3^k − 1)·3 = 3^(k+1) − 1"),
+    caption: "Fig. 4.4: Upper-triangular matrix power induction.",
+    solution: `<strong>1. Base Step:</strong> For $n = 1$, $\\text{R.H.S.} = \\begin{pmatrix} 1 & 3^1 - 1 \\\\ 0 & 3^1 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix} = \\mathbf{A}^1$. True for $n = 1$.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $\\mathbf{A}^k = \\begin{pmatrix} 1 & 3^k - 1 \\\\ 0 & 3^k \\end{pmatrix}$ for some positive integer $k$.<br>
+    <strong>3. Inductive Step:</strong> For $n = k + 1$,<br>
+    $\\mathbf{A}^{k+1} = \\mathbf{A}^k \\mathbf{A} = \\begin{pmatrix} 1 & 3^k - 1 \\\\ 0 & 3^k \\end{pmatrix} \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 + 3(3^k - 1) \\\\ 0 & 3 \\cdot 3^k \\end{pmatrix} = \\begin{pmatrix} 1 & 3^{k+1} - 1 \\\\ 0 & 3^{k+1} \\end{pmatrix}$.<br>
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, the formula holds for all positive integers $n$.`
+  },
+  {
+    id: "Exercise 4.5", level: "Level 3 · Two-Step Recurrence (Strong MI)",
+    question: "A sequence $\\{a_n\\}$ is defined by $a_1 = 3$, $a_2 = 5$, and $a_{n+2} = 3a_{n+1} - 2a_n$ for all positive integers $n$. Prove, by mathematical induction, that $a_n = 2^n + 1$ for all positive integers $n$.",
+    hint: "Verify both $n = 1$ and $n = 2$ in the Base Step, assume $a_m = 2^m + 1$ for all $1 \\le m \\le k+1$, and prove $a_{k+2} = 2^{k+2} + 1$.",
+    svg: svgMIChain("Base: a₁ = 2¹+1 = 3,  a₂ = 2²+1 = 5", "Assume a_m = 2^m + 1 for all 1 ≤ m ≤ k+1", "a_{k+2} = 3(2^{k+1}+1) − 2(2^k+1) = 2^{k+2} + 1"),
+    caption: "Fig. 4.5: Second-order linear recurrence strong induction.",
+    solution: `<strong>1. Base Step:</strong> For $n = 1$, $2^1 + 1 = 3 = a_1$. For $n = 2$, $2^2 + 1 = 5 = a_2$. Thus $P(1)$ and $P(2)$ are true.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $a_m = 2^m + 1$ holds for all positive integers $m \\le k + 1$, where $k \\ge 1$.<br>
+    <strong>3. Inductive Step:</strong> For $n = k + 2$,<br>
+    $a_{k+2} = 3a_{k+1} - 2a_k = 3(2^{k+1} + 1) - 2(2^k + 1) = (6 - 2)2^k + 3 - 2 = 4 \\cdot 2^k + 1 = 2^{k+2} + 1$.<br>
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, $a_n = 2^n + 1$ for all positive integers $n$.`
+  },
+  {
+    id: "Exercise 4.6", level: "Level 3 · Odd-Integer Power Divisibility",
+    question: "Prove, by mathematical induction, that $x^{2n-1} + y^{2n-1}$ is divisible by $x + y$ for all positive integers $n$.",
+    hint: "Write $x^{2k+1} + y^{2k+1} = x^2(x^{2k-1} + y^{2k-1}) - y^{2k-1}(x^2 - y^2)$.",
+    svg: svgDivBox("Base (n = 1): x¹ + y¹ = (x + y) · 1", "Assume x^(2k−1) + y^(2k−1) = (x + y) Q(x, y)", "x^(2k+1) + y^(2k+1) = x²(x+y)Q − y^(2k−1)(x−y)(x+y)"),
+    caption: "Fig. 4.6: Polynomial divisibility induction via x² − y² splitting.",
+    solution: `<strong>1. Base Step:</strong> For $n = 1$, $x^1 + y^1 = x + y$, which is divisible by $x + y$.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $x^{2k-1} + y^{2k-1} = (x + y)Q(x, y)$ for some $k \\in \\mathbf{Z}^+$ and polynomial $Q(x, y)$.<br>
+    <strong>3. Inductive Step:</strong> For $n = k + 1$,<br>
+    $x^{2k+1} + y^{2k+1} = x^2(x^{2k-1} + y^{2k-1}) - x^2 y^{2k-1} + y^{2k+1} = x^2(x + y)Q(x, y) - y^{2k-1}(x - y)(x + y) = (x + y)\\big[x^2 Q(x, y) - y^{2k-1}(x - y)\\big]$, which is divisible by $x + y$.<br>
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, $x^{2n-1} + y^{2n-1}$ is divisible by $x + y$ for all positive integers $n$.`
+  }
+];
+
+// ==================== CHAPTER 5: HKDSE M2 MATHEMATICAL INDUCTION (2012-2026 YEAR-BY-YEAR) ====================
+const dseMIData = [
+  {
+    year: "2012", qno: "Section A · Q4 (5 marks)", tags: ["Summation"],
+    question: "(a) Prove, by mathematical induction, that $1 \\times 2 + 2 \\times 3 + 3 \\times 4 + \\cdots + n(n + 1) = \\dfrac{n(n + 1)(n + 2)}{3}$ for all positive integers $n$.<br>(b) Hence, evaluate $1 \\times 3 + 2 \\times 4 + 3 \\times 5 + \\cdots + 50 \\times 52$.",
+    hint: "In (a), factor out $\\dfrac{(k+1)(k+2)}{3}$. In (b), write $r(r+2) = r(r+1) + r$ and sum from $r = 1$ to $50$.",
+    svg: svgMIChain("Base (n = 1): 1 × 2 = 2 = 1(2)(3)/3", "Assume ∑_{r=1}^k r(r+1) = k(k+1)(k+2)/3", "Deduce: r(r+2) = r(r+1) + r for n = 50"),
+    caption: "HKDSE 2012 M2 Q4: Summation MI & Series Deduction",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = 1 \\times 2 = 2$ and $\\text{R.H.S.} = \\dfrac{1(2)(3)}{3} = 2$. Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{k(k+1)(k+2)}{3} + (k+1)(k+2) = \\dfrac{(k+1)(k+2)(k+3)}{3} = \\text{R.H.S.}$ By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $\\displaystyle\\sum_{r=1}^{50} r(r+2) = \\sum_{r=1}^{50} r(r+1) + \\sum_{r=1}^{50} r = \\frac{50(51)(52)}{3} + \\frac{50(51)}{2} = 44200 + 1275 = 45475$.`,
+    ms: "1M (Base) + 1M (Hypothesis & Inductive Step) + 1A (MI Conclusion) + 1M (splitting r(r+2)) + 1A (45475)."
+  },
+  {
+    year: "2013", qno: "Section A · Q4 (5 marks)", tags: ["Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} \\frac{1}{(2r - 1)(2r + 1)} = \\frac{n}{2n + 1}$ for all positive integers $n$.<br>(b) Using (a), evaluate $\\displaystyle\\sum_{r=51}^{100} \\frac{1}{(2r - 1)(2r + 1)}$.",
+    hint: "In (b), express $\\displaystyle\\sum_{r=51}^{100} = \\sum_{r=1}^{100} - \\sum_{r=1}^{50}$.",
+    svg: svgMIChain("Base (n = 1): 1 / (1×3) = 1 / 3", "Assume S_k = k / (2k + 1)", "S_{k+1} = (2k² + 3k + 1) / [(2k+1)(2k+3)] = (k+1)/(2k+3)"),
+    caption: "HKDSE 2013 M2 Q4: Telescoping Odd-Product Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = \\dfrac{1}{3} = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{k}{2k+1} + \\dfrac{1}{(2k+1)(2k+3)} = \\dfrac{2k^2+3k+1}{(2k+1)(2k+3)} = \\dfrac{(2k+1)(k+1)}{(2k+1)(2k+3)} = \\dfrac{k+1}{2(k+1)+1}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $\\dfrac{100}{201} - \\dfrac{50}{101} = \\dfrac{10100 - 10050}{20301} = \\dfrac{50}{20301}$.`,
+    ms: "3M/A (MI proof) + 1M (S₁₀₀ − S₅₀) + 1A (50/20301)."
+  },
+  {
+    year: "2014", qno: "Section A · Q4 (6 marks)", tags: ["Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} r \\cdot 2^{r-1} = (n - 1)2^n + 1$ for all positive integers $n$.<br>(b) Hence, evaluate $\\displaystyle\\sum_{r=1}^{20} (2r - 1)2^{r-1}$.",
+    hint: "In (b), write $(2r - 1)2^{r-1} = 2(r \\cdot 2^{r-1}) - 2^{r-1}$ and combine with a geometric series.",
+    svg: svgMIChain("Base (n = 1): 1 · 2⁰ = 1 = (1 − 1)2¹ + 1", "Assume ∑_{r=1}^k r · 2^(r−1) = (k − 1)2^k + 1", "Add (k + 1)2^k ⇒ (2k)2^k + 1 = k · 2^(k+1) + 1"),
+    caption: "HKDSE 2014 M2 Q4: Arithmetico-Geometric Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = 1$ and $\\text{R.H.S.} = 0 + 1 = 1$. Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = (k - 1)2^k + 1 + (k + 1)2^k = 2k \\cdot 2^k + 1 = k \\cdot 2^{k+1} + 1 = \\big((k+1) - 1\\big)2^{k+1} + 1$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $2\\big[(20 - 1)2^{20} + 1\\big] - \\dfrac{2^{20} - 1}{2 - 1} = 38 \\cdot 2^{20} + 2 - 2^{20} + 1 = 37 \\cdot 2^{20} + 3$.`,
+    ms: "4M/A (MI proof) + 1M (splitting series) + 1A (37·2²⁰ + 3)."
+  },
+  {
+    year: "2015", qno: "Section A · Q4 (5 marks)", tags: ["Divisibility"],
+    question: "Prove, by mathematical induction, that $7^n + 3n - 1$ is divisible by $9$ for all positive integers $n$.",
+    hint: "Assume $7^k + 3k - 1 = 9M$ ($M \\in \\mathbf{Z}$), so $7^k = 9M - 3k + 1$, and substitute into $7^{k+1} + 3(k+1) - 1$.",
+    svg: svgDivBox("Base (n = 1): 7¹ + 3(1) − 1 = 9 = 9 × 1", "Assume 7^k + 3k − 1 = 9M  (M ∈ Z)", "7^(k+1) + 3k + 2 = 7(9M − 3k + 1) + 3k + 2 = 9(7M − 2k + 1)"),
+    caption: "HKDSE 2015 M2 Q4: Exponential-Linear Divisibility by 9",
+    solution: `<strong>1. Base Step:</strong> For $n = 1$, $7^1 + 3(1) - 1 = 9 = 9(1)$, which is divisible by $9$.<br>
+    <strong>2. Inductive Hypothesis:</strong> Assume $7^k + 3k - 1 = 9M$ for some $k \\in \\mathbf{Z}^+$ and $M \\in \\mathbf{Z}$.<br>
+    <strong>3. Inductive Step:</strong> For $n = k + 1$,<br>
+    $7^{k+1} + 3(k + 1) - 1 = 7(7^k) + 3k + 2 = 7(9M - 3k + 1) + 3k + 2 = 63M - 18k + 9 = 9(7M - 2k + 1)$.<br>
+    Since $7M - 2k + 1$ is an integer, $7^{k+1} + 3(k+1) - 1$ is divisible by $9$.<br>
+    <strong>4. Conclusion:</strong> By the principle of mathematical induction, $7^n + 3n - 1$ is divisible by $9$ for all positive integers $n$.`,
+    ms: "1M (Base) + 1M (Hypothesis) + 2M (substitution & factoring 9) + 1A (Conclusion)."
+  },
+  {
+    year: "2016", qno: "Section A · Q4 (6 marks)", tags: ["Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} (-1)^{r-1} r^2 = \\frac{(-1)^{n-1} n(n + 1)}{2}$ for all positive integers $n$.<br>(b) Hence, evaluate $1^2 - 2^2 + 3^2 - 4^2 + \\cdots + 99^2 - 100^2 + 101^2$.",
+    hint: "In (a), factor out $\\dfrac{(-1)^k (k+1)}{2}$. In (b), set $n = 101$.",
+    svg: svgMIChain("Base (n = 1): (−1)⁰(1²) = 1 = (−1)⁰(1)(2)/2", "Assume S_k = (−1)^(k−1) k(k + 1)/2", "S_{k+1} = (−1)^k(k+1)[−k + 2(k+1)]/2 = (−1)^k(k+1)(k+2)/2"),
+    caption: "HKDSE 2016 M2 Q4: Alternating Sign Square Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = 1 = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{(-1)^{k-1} k(k+1)}{2} + (-1)^k (k+1)^2 = \\dfrac{(-1)^k(k+1)}{2}\\big[-k + 2(k+1)\\big] = \\dfrac{(-1)^k(k+1)(k+2)}{2}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> Setting $n = 101$: $\\dfrac{(-1)^{100}(101)(102)}{2} = 5151$.`,
+    ms: "4M/A (MI proof) + 1M (n = 101) + 1A (5151)."
+  },
+  {
+    year: "2017", qno: "Section A · Q4 (6 marks)", tags: ["Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} \\frac{r}{2^r} = 2 - \\frac{n + 2}{2^n}$ for all positive integers $n$.<br>(b) Hence, evaluate $\\displaystyle\\sum_{r=1}^{10} \\frac{r + 1}{2^r}$.",
+    hint: "In (b), write $\\dfrac{r + 1}{2^r} = \\dfrac{r}{2^r} + \\dfrac{1}{2^r}$.",
+    svg: svgMIChain("Base (n = 1): 1/2 = 2 − 3/2", "Assume S_k = 2 − (k + 2)/2^k", "S_{k+1} = 2 − [2(k+2) − (k+1)] / 2^(k+1) = 2 − (k+3)/2^(k+1)"),
+    caption: "HKDSE 2017 M2 Q4: Dyadic Ratio Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = \\dfrac{1}{2}$ and $\\text{R.H.S.} = 2 - \\dfrac{3}{2} = \\dfrac{1}{2}$. Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = 2 - \\dfrac{k+2}{2^k} + \\dfrac{k+1}{2^{k+1}} = 2 - \\dfrac{2k + 4 - k - 1}{2^{k+1}} = 2 - \\dfrac{(k+1)+2}{2^{k+1}}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $\\left(2 - \\dfrac{12}{2^{10}}\\right) + \\left(1 - \\dfrac{1}{2^{10}}\\right) = 3 - \\dfrac{13}{1024} = \\dfrac{3059}{1024}$.`,
+    ms: "4M/A (MI proof) + 1M (splitting fraction) + 1A (3059/1024)."
+  },
+  {
+    year: "2018", qno: "Section A · Q4 (6 marks)", tags: ["Matrix"],
+    question: "Let $\\mathbf{A} = \\begin{pmatrix} 2 & -1 \\\\ 1 & 0 \\end{pmatrix}$.<br>(a) Prove, by mathematical induction, that $\\mathbf{A}^n = \\begin{pmatrix} n + 1 & -n \\\\ n & 1 - n \\end{pmatrix}$ for all positive integers $n$.<br>(b) Evaluate $\\left(\\mathbf{A}^{100}\\right)^{-1}$.",
+    hint: "In (a), compute $\\mathbf{A}^{k+1} = \\mathbf{A}^k \\mathbf{A}$. In (b), note $\\det(\\mathbf{A}^{100}) = (101)(-99) - (-100)(100) = 1$.",
+    svg: svgMatrixBox("A = [[2, −1], [1, 0]]", "A^k = [[k+1, −k], [k, 1−k]]", "A^(k+1) = [[k+2, −(k+1)], [k+1, −k]]"),
+    caption: "HKDSE 2018 M2 Q4: 2×2 Matrix Power Induction & Inverse",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{R.H.S.} = \\begin{pmatrix} 2 & -1 \\\\ 1 & 0 \\end{pmatrix} = \\mathbf{A}^1$. Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\mathbf{A}^{k+1} = \\begin{pmatrix} k+1 & -k \\\\ k & 1-k \\end{pmatrix} \\begin{pmatrix} 2 & -1 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 2k+2-k & -k-1 \\\\ 2k+1-k & -k \\end{pmatrix} = \\begin{pmatrix} k+2 & -(k+1) \\\\ k+1 & 1-(k+1) \\end{pmatrix}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $\\mathbf{A}^{100} = \\begin{pmatrix} 101 & -100 \\\\ 100 & -99 \\end{pmatrix}$ with $\\det(\\mathbf{A}^{100}) = 1$, so $\\left(\\mathbf{A}^{100}\\right)^{-1} = \\begin{pmatrix} -99 & 100 \\\\ -100 & 101 \\end{pmatrix}$.`,
+    ms: "4M/A (MI proof) + 1M (A¹⁰⁰) + 1A (inverse matrix)."
+  },
+  {
+    year: "2019", qno: "Section A · Q4 (6 marks)", tags: ["Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} r(r + 1)(r + 2) = \\frac{n(n + 1)(n + 2)(n + 3)}{4}$ for all positive integers $n$.<br>(b) Hence, evaluate $\\displaystyle\\sum_{r=1}^{15} r(r + 1)(2r + 1)$.",
+    hint: "In (b), observe $2r + 1 = (r + 2) + (r - 1)$, so $r(r+1)(2r+1) = r(r+1)(r+2) + (r-1)r(r+1)$.",
+    svg: svgMIChain("Base (n = 1): 1·2·3 = 6 = 1·2·3·4 / 4", "Assume S_k = k(k+1)(k+2)(k+3)/4", "Factor (k+1)(k+2)(k+3)/4 ⇒ (k+1)(k+2)(k+3)(k+4)/4"),
+    caption: "HKDSE 2019 M2 Q4: Factorial Polynomial Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = 6 = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{k(k+1)(k+2)(k+3)}{4} + (k+1)(k+2)(k+3) = \\dfrac{(k+1)(k+2)(k+3)(k+4)}{4}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $\\displaystyle\\sum_{r=1}^{15} r(r+1)(r+2) + \\sum_{r=2}^{15} (r-1)r(r+1) = \\frac{15(16)(17)(18)}{4} + \\frac{14(15)(16)(17)}{4} = 18360 + 14280 = 32640$.`,
+    ms: "4M/A (MI proof) + 1M (splitting 2r+1) + 1A (32640)."
+  },
+  {
+    year: "2020", qno: "Section A · Q4 (6 marks)", tags: ["Trig", "Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} \\cos(2r - 1)\\theta = \\frac{\\sin 2n\\theta}{2\\sin\\theta}$ for all positive integers $n$, where $\\sin\\theta \\ne 0$.<br>(b) Hence, evaluate $\\displaystyle\\sum_{r=1}^{10} \\cos\\frac{(2r - 1)\\pi}{21}$.",
+    hint: "In (b), substitute $\\theta = \\dfrac{\\pi}{21}$ and note $\\sin\\dfrac{20\\pi}{21} = \\sin\\dfrac{\\pi}{21}$.",
+    svg: svgTrigWaveMI("∑_{r=1}^n cos(2r−1)θ = sin(2nθ) / (2 sin θ)", "2 sin θ cos(2k+1)θ = sin 2(k+1)θ − sin 2kθ"),
+    caption: "HKDSE 2020 M2 Q4: Cosine Arithmetic Progression MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{R.H.S.} = \\dfrac{\\sin 2\\theta}{2\\sin\\theta} = \\cos\\theta = \\text{L.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{\\sin 2k\\theta + 2\\sin\\theta\\cos(2k+1)\\theta}{2\\sin\\theta} = \\dfrac{\\sin 2k\\theta + \\sin 2(k+1)\\theta - \\sin 2k\\theta}{2\\sin\\theta} = \\dfrac{\\sin 2(k+1)\\theta}{2\\sin\\theta}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> Setting $n = 10$ and $\\theta = \\dfrac{\\pi}{21}$: $\\dfrac{\\sin(20\\pi/21)}{2\\sin(\\pi/21)} = \\dfrac{\\sin(\\pi/21)}{2\\sin(\\pi/21)} = \\dfrac{1}{2}$.`,
+    ms: "4M/A (MI proof) + 1M (θ = π/21) + 1A (1/2)."
+  },
+  {
+    year: "2021", qno: "Section A · Q4 (6 marks)", tags: ["Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} \\frac{2r + 1}{r^2(r + 1)^2} = 1 - \\frac{1}{(n + 1)^2}$ for all positive integers $n$.<br>(b) Hence, evaluate $\\displaystyle\\sum_{r=1}^{9} \\frac{2r + 1}{r^2(r + 1)^2}$.",
+    hint: "In (a), combine $1 - \\dfrac{1}{(k+1)^2} + \\dfrac{2k+3}{(k+1)^2(k+2)^2}$ over $(k+1)^2(k+2)^2$ and note $(k+2)^2 - (2k+3) = k^2 + 2k + 1 = (k+1)^2$.",
+    svg: svgMIChain("Base (n = 1): 3 / (1²·2²) = 3/4 = 1 − 1/2²", "Assume S_k = 1 − 1 / (k + 1)²", "S_{k+1} = 1 − [(k+2)² − (2k+3)] / [(k+1)²(k+2)²] = 1 − 1/(k+2)²"),
+    caption: "HKDSE 2021 M2 Q4: Quadratic Telescoping Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = \\dfrac{3}{4} = 1 - \\dfrac{1}{4} = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = 1 - \\dfrac{1}{(k+1)^2} + \\dfrac{2k+3}{(k+1)^2(k+2)^2} = 1 - \\dfrac{(k+2)^2 - (2k+3)}{(k+1)^2(k+2)^2} = 1 - \\dfrac{(k+1)^2}{(k+1)^2(k+2)^2} = 1 - \\dfrac{1}{(k+2)^2}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> Setting $n = 9$: $1 - \\dfrac{1}{10^2} = \\dfrac{99}{100}$.`,
+    ms: "4M/A (MI proof) + 1M (n = 9) + 1A (99/100)."
+  },
+  {
+    year: "2022", qno: "Section A · Q4 (6 marks)", tags: ["Divisibility"],
+    question: "(a) Prove, by mathematical induction, that $4^{2n+1} + 3^{n+2}$ is divisible by $13$ for all positive integers $n$.<br>(b) Using (a), determine whether $4^{2023} + 3^{1013}$ is divisible by $13$.",
+    hint: "In (a), write $4^{2k+3} + 3^{k+3} = 16(4^{2k+1}) + 3(3^{k+2}) = 16(4^{2k+1} + 3^{k+2}) - 13 \\cdot 3^{k+2}$. In (b), solve $2n + 1 = 2023$ and $n + 2 = 1013$.",
+    svg: svgDivBox("Base (n = 1): 4³ + 3³ = 64 + 27 = 91 = 13 × 7", "Assume 4^(2k+1) + 3^(k+2) = 13M", "F(k+1) = 16(13M) − 13 · 3^(k+2) = 13(16M − 3^(k+2))"),
+    caption: "HKDSE 2022 M2 Q4: Dual-Base Exponential Divisibility by 13",
+    solution: `<strong>(a)</strong> For $n = 1$, $4^3 + 3^3 = 91 = 13(7)$, divisible by $13$. Assume $4^{2k+1} + 3^{k+2} = 13M$ ($M \\in \\mathbf{Z}$). For $n = k + 1$:<br>
+    $4^{2k+3} + 3^{k+3} = 16(4^{2k+1} + 3^{k+2}) - 13 \\cdot 3^{k+2} = 13(16M - 3^{k+2})$, which is divisible by $13$ since $16M - 3^{k+2} \\in \\mathbf{Z}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> When $n = 1011$, $2(1011) + 1 = 2023$ and $1011 + 2 = 1013$. Hence $4^{2023} + 3^{1013}$ is divisible by $13$.`,
+    ms: "4M/A (MI proof) + 1M (identifying n = 1011) + 1A (Yes)."
+  },
+  {
+    year: "2023", qno: "Section A · Q4 (6 marks)", tags: ["Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} \\frac{r}{(r + 1)!} = 1 - \\frac{1}{(n + 1)!}$ for all positive integers $n$.<br>(b) Hence, evaluate $\\displaystyle\\sum_{r=1}^{10} \\frac{r^2 + r - 1}{(r + 1)!}$.",
+    hint: "In (b), split $\\dfrac{r^2 + r - 1}{(r + 1)!} = \\dfrac{r(r + 1) - 1}{(r + 1)!} = \\dfrac{1}{(r - 1)!} - \\dfrac{1}{(r + 1)!}$ or rewrite in terms of $\\dfrac{r}{(r+1)!}$.",
+    svg: svgMIChain("Base (n = 1): 1 / 2! = 1/2 = 1 − 1/2!", "Assume S_k = 1 − 1 / (k + 1)!", "S_{k+1} = 1 − [(k+2) − (k+1)] / (k+2)! = 1 − 1 / (k+2)!"),
+    caption: "HKDSE 2023 M2 Q4: Factorial Denominator Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = \\dfrac{1}{2} = 1 - \\dfrac{1}{2!} = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = 1 - \\dfrac{1}{(k+1)!} + \\dfrac{k+1}{(k+2)!} = 1 - \\dfrac{(k+2) - (k+1)}{(k+2)!} = 1 - \\dfrac{1}{(k+2)!}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $\\displaystyle\\sum_{r=1}^{10} \\left(\\frac{1}{(r-1)!} - \\frac{1}{(r+1)!}\\right) = \\left(1 + \\frac{1}{1!}\\right) - \\left(\\frac{1}{10!} + \\frac{1}{11!}\\right) = 2 - \\frac{12}{11!}$.`,
+    ms: "4M/A (MI proof) + 1M (telescoping rewrite) + 1A (2 − 12/11!)."
+  },
+  {
+    year: "2024", qno: "Section A · Q4 (6 marks)", tags: ["Matrix"],
+    question: "Let $\\mathbf{M} = \\begin{pmatrix} 3 & -2 \\\\ 2 & -1 \\end{pmatrix}$.<br>(a) Prove, by mathematical induction, that $\\mathbf{M}^n = \\begin{pmatrix} 2n + 1 & -2n \\\\ 2n & 1 - 2n \\end{pmatrix}$ for all positive integers $n$.<br>(b) Find $\\mathbf{M}^{50} - \\mathbf{M}^{49}$.",
+    hint: "In (b), either evaluate $\\mathbf{M}^{50} - \\mathbf{M}^{49}$ directly from (a) or factor out $\\mathbf{M}^{49}(\\mathbf{M} - \\mathbf{I})$.",
+    svg: svgMatrixBox("M = [[3, −2], [2, −1]]", "M^k = [[2k+1, −2k], [2k, 1−2k]]", "M^(k+1) = [[2k+3, −2k−2], [2k+2, −2k−1]]"),
+    caption: "HKDSE 2024 M2 Q4: Matrix Power Induction & Difference",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{R.H.S.} = \\begin{pmatrix} 3 & -2 \\\\ 2 & -1 \\end{pmatrix} = \\mathbf{M}^1$. Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\mathbf{M}^{k+1} = \\begin{pmatrix} 2k+1 & -2k \\\\ 2k & 1-2k \\end{pmatrix} \\begin{pmatrix} 3 & -2 \\\\ 2 & -1 \\end{pmatrix} = \\begin{pmatrix} 2k+3 & -2k-2 \\\\ 2k+2 & -2k-1 \\end{pmatrix}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $\\mathbf{M}^{50} - \\mathbf{M}^{49} = \\begin{pmatrix} 101 & -100 \\\\ 100 & -99 \\end{pmatrix} - \\begin{pmatrix} 99 & -98 \\\\ 98 & -97 \\end{pmatrix} = \\begin{pmatrix} 2 & -2 \\\\ 2 & -2 \\end{pmatrix}$.`,
+    ms: "4M/A (MI proof) + 1M (substituting n=50, 49) + 1A ([[2, −2], [2, −2]])."
+  },
+  {
+    year: "2025", qno: "Section A · Q4 (6 marks)", tags: ["Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} (3r^2 - r) = n^2(n + 1)$ for all positive integers $n$.<br>(b) Hence, evaluate $\\displaystyle\\sum_{r=11}^{30} (3r^2 - r + 2)$.",
+    hint: "In (b), split into $\\displaystyle\\sum_{r=11}^{30} (3r^2 - r) + \\sum_{r=11}^{30} 2 = \\big(S_{30} - S_{10}\\big) + 2(20)$.",
+    svg: svgMIChain("Base (n = 1): 3(1)² − 1 = 2 = 1²(1 + 1)", "Assume S_k = k²(k + 1)", "S_{k+1} = (k+1)[k² + 3k + 2] = (k+1)²(k+2)"),
+    caption: "HKDSE 2025 M2 Q4: Cubic Closed-Form Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = 2 = 1^2(2) = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = k^2(k+1) + 3(k+1)^2 - (k+1) = (k+1)\\big[k^2 + 3k + 3 - 1\\big] = (k+1)(k+1)(k+2) = (k+1)^2(k+2)$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $\\big[30^2(31) - 10^2(11)\\big] + 40 = 27900 - 1100 + 40 = 26840$.`,
+    ms: "4M/A (MI proof) + 1M (S₃₀ − S₁₀ + 40) + 1A (26840)."
+  },
+  {
+    year: "2026", qno: "Section A · Q4 (6 marks)", tags: ["Calculus", "Summation"],
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} r x^{r-1} = \\frac{n x^{n+1} - (n + 1)x^n + 1}{(x - 1)^2}$ for all positive integers $n$, where $x \\ne 1$.<br>(b) Hence, evaluate $\\displaystyle\\sum_{r=1}^{10} \\frac{r}{3^{r-1}}$.",
+    hint: "In (b), substitute $x = \\dfrac{1}{3}$ into the identity proved in (a).",
+    svg: svgMIChain("Base (n = 1): 1 = (x² − 2x + 1) / (x − 1)²", "Assume S_k(x) = [k x^(k+1) − (k+1)x^k + 1] / (x − 1)²", "Add (k+1)x^k ⇒ [(k+1)x^(k+2) − (k+2)x^(k+1) + 1] / (x − 1)²"),
+    caption: "HKDSE 2026 M2 Q4: Power-Series Derivative Identity via MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = 1$ and $\\text{R.H.S.} = \\dfrac{x^2 - 2x + 1}{(x-1)^2} = 1$. Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{kx^{k+1} - (k+1)x^k + 1 + (k+1)x^k(x-1)^2}{(x-1)^2} = \\dfrac{kx^{k+1} - (k+1)x^k + 1 + (k+1)(x^{k+2} - 2x^{k+1} + x^k)}{(x-1)^2}$<br>
+    $= \\dfrac{(k+1)x^{k+2} - (k+2)x^{k+1} + 1}{(x-1)^2}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> Setting $n = 10$ and $x = \\dfrac{1}{3}$: $\\dfrac{10(1/3)^{11} - 11(1/3)^{10} + 1}{(2/3)^2} = \\dfrac{9}{4}\\left(1 - \\dfrac{23}{3^{11}}\\right) = \\dfrac{3^{11} - 23}{4 \\cdot 3^9}$.`,
+    ms: "4M/A (MI proof) + 1M (substituting x = 1/3) + 1A ((3¹¹ − 23)/(4·3⁹))."
+  }
+];
+
+// ==================== CHAPTER 6: HKCEE ADDITIONAL MATHEMATICS MI (2000-2011 YEAR-BY-YEAR) ====================
+const ceMIData = [
+  {
+    year: "2000", qno: "Paper I · Q3 (5 marks)",
+    question: "Prove, by mathematical induction, that $1 \\times 3 + 2 \\times 4 + 3 \\times 5 + \\cdots + n(n + 2) = \\dfrac{n(n + 1)(2n + 7)}{6}$ for all positive integers $n$.",
+    hint: "In the inductive step, factor out $\\dfrac{k+1}{6}$ from $\\dfrac{k(k+1)(2k+7)}{6} + (k+1)(k+3)$.",
+    svg: svgMIChain("Base (n = 1): 1 × 3 = 3 = 1(2)(9)/6", "Assume S_k = k(k + 1)(2k + 7)/6", "S_{k+1} = (k+1)(2k² + 13k + 18)/6 = (k+1)(k+2)(2k+9)/6"),
+    caption: "HKCEE 2000 Add. Math Paper I Q3: Product-Pair Series MI",
+    solution: `For $n = 1$, $\\text{L.H.S.} = 3$ and $\\text{R.H.S.} = \\dfrac{1(2)(9)}{6} = 3$. Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{k(k+1)(2k+7)}{6} + (k+1)(k+3) = \\dfrac{k+1}{6}(2k^2 + 13k + 18) = \\dfrac{(k+1)(k+2)(2k+9)}{6}$. By MI, true for all $n \\in \\mathbf{Z}^+$.`,
+    ms: "1M (Base) + 1M (Hypothesis) + 2M (factorization) + 1A (Conclusion)."
+  },
+  {
+    year: "2001", qno: "Section A · Q4 (5 marks)",
+    question: "Prove, by mathematical induction, that $3^{2n} - 1$ is divisible by $8$ for all positive integers $n$.",
+    hint: "Assume $3^{2k} - 1 = 8M$ ($M \\in \\mathbf{Z}$) and write $3^{2k+2} - 1 = 9(3^{2k} - 1) + 8$.",
+    svg: svgDivBox("Base (n = 1): 3² − 1 = 8 = 8 × 1", "Assume 3^(2k) − 1 = 8M  (M ∈ Z)", "3^(2k+2) − 1 = 9(8M) + 8 = 8(9M + 1)"),
+    caption: "HKCEE 2001 Add. Math Q4: Divisibility of 3^(2n) − 1 by 8",
+    solution: `For $n = 1$, $3^2 - 1 = 8$, divisible by $8$. Assume $3^{2k} - 1 = 8M$ ($M \\in \\mathbf{Z}$). For $n = k + 1$:<br>
+    $3^{2k+2} - 1 = 9(3^{2k}) - 1 = 9(8M + 1) - 1 = 72M + 8 = 8(9M + 1)$, which is divisible by $8$ since $9M + 1 \\in \\mathbf{Z}$. By MI, true for all $n \\in \\mathbf{Z}^+$.`,
+    ms: "1M (Base) + 1M (Hypothesis) + 2M (Inductive Step) + 1A (Conclusion)."
+  },
+  {
+    year: "2002", qno: "Section A · Q4 (5 marks)",
+    question: "Prove, by mathematical induction, that $\\dfrac{1}{1 \\times 3} + \\dfrac{1}{3 \\times 5} + \\dfrac{1}{5 \\times 7} + \\cdots + \\dfrac{1}{(2n - 1)(2n + 1)} = \\dfrac{n}{2n + 1}$ for all positive integers $n$.",
+    hint: "Combine $\\dfrac{k}{2k+1} + \\dfrac{1}{(2k+1)(2k+3)}$ and factor $2k^2 + 3k + 1 = (2k + 1)(k + 1)$.",
+    svg: svgMIChain("Base (n = 1): 1 / (1×3) = 1 / 3", "Assume S_k = k / (2k + 1)", "S_{k+1} = (2k+1)(k+1) / [(2k+1)(2k+3)] = (k+1)/(2k+3)"),
+    caption: "HKCEE 2002 Add. Math Q4: Odd-Denominator Telescoping Series",
+    solution: `For $n = 1$, $\\text{L.H.S.} = \\dfrac{1}{3} = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{k}{2k+1} + \\dfrac{1}{(2k+1)(2k+3)} = \\dfrac{(2k+1)(k+1)}{(2k+1)(2k+3)} = \\dfrac{k+1}{2(k+1)+1}$. By MI, true for all $n \\in \\mathbf{Z}^+$.`,
+    ms: "1M (Base) + 1M (Hypothesis) + 2M (algebraic cancellation) + 1A (Conclusion)."
+  },
+  {
+    year: "2003", qno: "Section A · Q5 (6 marks)",
+    question: "(a) Prove, by mathematical induction, that $1^3 + 2^3 + 3^3 + \\cdots + n^3 = \\dfrac{n^2(n + 1)^2}{4}$ for all positive integers $n$.<br>(b) Hence, evaluate $11^3 + 12^3 + \\cdots + 20^3$.",
+    hint: "In (a), factor out $\\dfrac{(k+1)^2}{4}$ from $\\dfrac{k^2(k+1)^2}{4} + (k+1)^3$. In (b), compute $S_{20} - S_{10}$.",
+    svg: svgMIChain("Base (n = 1): 1³ = 1 = 1²(2)² / 4", "Assume S_k = k²(k + 1)² / 4", "S_{k+1} = (k+1)²(k² + 4k + 4)/4 = (k+1)²(k+2)² / 4"),
+    caption: "HKCEE 2003 Add. Math Q5: Nicomachus' Sum of Cubes MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = 1 = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{k^2(k+1)^2}{4} + (k+1)^3 = \\dfrac{(k+1)^2(k^2 + 4k + 4)}{4} = \\dfrac{(k+1)^2(k+2)^2}{4}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> $\\dfrac{20^2(21)^2}{4} - \\dfrac{10^2(11)^2}{4} = 44100 - 3025 = 41075$.`,
+    ms: "4M/A (MI proof) + 1M (S₂₀ − S₁₀) + 1A (41075)."
+  },
+  {
+    year: "2004", qno: "Section A · Q4 (5 marks)",
+    question: "Prove, by mathematical induction, that $4^n + 15n - 1$ is divisible by $9$ for all positive integers $n$.",
+    hint: "Assume $4^k + 15k - 1 = 9M$ ($M \\in \\mathbf{Z}$), so $4^k = 9M - 15k + 1$, and substitute into $4^{k+1} + 15(k+1) - 1$.",
+    svg: svgDivBox("Base (n = 1): 4¹ + 15(1) − 1 = 18 = 9 × 2", "Assume 4^k + 15k − 1 = 9M  (M ∈ Z)", "4^(k+1) + 15k + 14 = 4(9M − 15k + 1) + 15k + 14 = 9(4M − 5k + 2)"),
+    caption: "HKCEE 2004 Add. Math Q4: Divisibility of 4^n + 15n − 1 by 9",
+    solution: `For $n = 1$, $4^1 + 15(1) - 1 = 18 = 9(2)$, divisible by $9$. Assume $4^k + 15k - 1 = 9M$ ($M \\in \\mathbf{Z}$). For $n = k + 1$:<br>
+    $4^{k+1} + 15(k+1) - 1 = 4(9M - 15k + 1) + 15k + 14 = 36M - 45k + 18 = 9(4M - 5k + 2)$, which is divisible by $9$ since $4M - 5k + 2 \\in \\mathbf{Z}$. By MI, true for all $n \\in \\mathbf{Z}^+$.`,
+    ms: "1M (Base) + 1M (Hypothesis) + 2M (Inductive Step) + 1A (Conclusion)."
+  },
+  {
+    year: "2005", qno: "Section A · Q5 (6 marks)",
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} \\frac{1}{r(r + 1)(r + 2)} = \\frac{n(n + 3)}{4(n + 1)(n + 2)}$ for all positive integers $n$.<br>(b) Hence, evaluate $\\displaystyle\\sum_{r=1}^{20} \\frac{1}{r(r + 1)(r + 2)}$.",
+    hint: "In (a), combine over $4(k+1)(k+2)(k+3)$ and factor $k(k+3)^2 + 4 = (k+1)(k^2 + 5k + 4) = (k+1)^2(k+4)$.",
+    svg: svgMIChain("Base (n = 1): 1 / (1·2·3) = 1/6 = 1(4) / [4(2)(3)]", "Assume S_k = k(k + 3) / [4(k + 1)(k + 2)]", "Numerator: k(k+3)² + 4 = (k+1)²(k+4) ⇒ S_{k+1}"),
+    caption: "HKCEE 2005 Add. Math Q5: Triple-Denominator Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = \\dfrac{1}{6} = \\dfrac{4}{24} = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{k(k+3)}{4(k+1)(k+2)} + \\dfrac{1}{(k+1)(k+2)(k+3)} = \\dfrac{k(k+3)^2 + 4}{4(k+1)(k+2)(k+3)} = \\dfrac{(k+1)^2(k+4)}{4(k+1)(k+2)(k+3)} = \\dfrac{(k+1)(k+4)}{4(k+2)(k+3)}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> Setting $n = 20$: $\\dfrac{20(23)}{4(21)(22)} = \\dfrac{115}{462}$.`,
+    ms: "4M/A (MI proof) + 1M (n = 20) + 1A (115/462)."
+  },
+  {
+    year: "2006", qno: "Section A · Q4 (5 marks)",
+    question: "Prove, by mathematical induction, that $5^{2n-1} + 1$ is divisible by $6$ for all positive integers $n$.",
+    hint: "Assume $5^{2k-1} + 1 = 6M$ ($M \\in \\mathbf{Z}$) and write $5^{2k+1} + 1 = 25(5^{2k-1} + 1) - 24$.",
+    svg: svgDivBox("Base (n = 1): 5¹ + 1 = 6 = 6 × 1", "Assume 5^(2k−1) + 1 = 6M  (M ∈ Z)", "5^(2k+1) + 1 = 25(6M) − 24 = 6(25M − 4)"),
+    caption: "HKCEE 2006 Add. Math Q4: Divisibility of 5^(2n−1) + 1 by 6",
+    solution: `For $n = 1$, $5^1 + 1 = 6$, divisible by $6$. Assume $5^{2k-1} + 1 = 6M$ ($M \\in \\mathbf{Z}$). For $n = k + 1$:<br>
+    $5^{2k+1} + 1 = 25(5^{2k-1}) + 1 = 25(6M - 1) + 1 = 150M - 24 = 6(25M - 4)$, which is divisible by $6$ since $25M - 4 \\in \\mathbf{Z}$. By MI, true for all $n \\in \\mathbf{Z}^+$.`,
+    ms: "1M (Base) + 1M (Hypothesis) + 2M (Inductive Step) + 1A (Conclusion)."
+  },
+  {
+    year: "2007", qno: "Section A · Q5 (6 marks)",
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} (2r - 1)^2 = \\frac{n(2n - 1)(2n + 1)}{3}$ for all positive integers $n$.<br>(b) Hence, evaluate $1^2 + 3^2 + 5^2 + \\cdots + 29^2$.",
+    hint: "In (a), factor out $\\dfrac{2k+1}{3}$ from $\\dfrac{k(2k-1)(2k+1)}{3} + (2k+1)^2$. In (b), solve $2n - 1 = 29 \\implies n = 15$.",
+    svg: svgMIChain("Base (n = 1): 1² = 1 = 1(1)(3) / 3", "Assume S_k = k(2k − 1)(2k + 1) / 3", "S_{k+1} = (2k+1)(2k² + 5k + 3)/3 = (k+1)(2k+1)(2k+3)/3"),
+    caption: "HKCEE 2007 Add. Math Q5: Sum of Squares of Odd Integers MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = 1 = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{k(2k-1)(2k+1)}{3} + (2k+1)^2 = \\dfrac{(2k+1)(2k^2 + 5k + 3)}{3} = \\dfrac{(k+1)(2k+1)(2k+3)}{3}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> Setting $n = 15$: $\\dfrac{15(29)(31)}{3} = 4495$.`,
+    ms: "4M/A (MI proof) + 1M (n = 15) + 1A (4495)."
+  },
+  {
+    year: "2008", qno: "Section A · Q4 (5 marks)",
+    question: "Prove, by mathematical induction, that $7^{2n} - 4^{2n}$ is divisible by $33$ for all positive integers $n$.",
+    hint: "Assume $7^{2k} - 4^{2k} = 33M$ ($M \\in \\mathbf{Z}$) and write $7^{2k+2} - 4^{2k+2} = 49(7^{2k} - 4^{2k}) + 33 \\cdot 4^{2k}$.",
+    svg: svgDivBox("Base (n = 1): 7² − 4² = 49 − 16 = 33 = 33 × 1", "Assume 7^(2k) − 4^(2k) = 33M  (M ∈ Z)", "7^(2k+2) − 4^(2k+2) = 49(33M) + 33 · 4^(2k) = 33(49M + 4^(2k))"),
+    caption: "HKCEE 2008 Add. Math Q4: Difference of Even Powers Divisibility",
+    solution: `For $n = 1$, $7^2 - 4^2 = 33$, divisible by $33$. Assume $7^{2k} - 4^{2k} = 33M$ ($M \\in \\mathbf{Z}$). For $n = k + 1$:<br>
+    $7^{2k+2} - 4^{2k+2} = 49(7^{2k}) - 16(4^{2k}) = 49(7^{2k} - 4^{2k}) + 33 \\cdot 4^{2k} = 33(49M + 4^{2k})$, which is divisible by $33$ since $49M + 4^{2k} \\in \\mathbf{Z}$. By MI, true for all $n \\in \\mathbf{Z}^+$.`,
+    ms: "1M (Base) + 1M (Hypothesis) + 2M (splitting 49 = 16 + 33) + 1A (Conclusion)."
+  },
+  {
+    year: "2009", qno: "Section A · Q5 (6 marks)",
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} \\sin(2r - 1)\\theta = \\frac{\\sin^2 n\\theta}{\\sin\\theta}$ for all positive integers $n$, where $\\sin\\theta \\ne 0$.<br>(b) Hence, evaluate $\\sin\\dfrac{\\pi}{12} + \\sin\\dfrac{3\\pi}{12} + \\sin\\dfrac{5\\pi}{12} + \\sin\\dfrac{7\\pi}{12} + \\sin\\dfrac{9\\pi}{12} + \\sin\\dfrac{11\\pi}{12}$.",
+    hint: "In (b), set $n = 6$ and $\\theta = \\dfrac{\\pi}{12}$, noting $\\sin\\dfrac{6\\pi}{12} = \\sin\\dfrac{\\pi}{2} = 1$.",
+    svg: svgTrigWaveMI("∑_{r=1}^n sin(2r−1)θ = sin²(nθ) / sin θ", "For n = 6, θ = π/12: sin²(π/2) / sin(π/12) = 1 / sin(π/12)"),
+    caption: "HKCEE 2009 Add. Math Q5: Sine Odd-Multiple Series MI",
+    solution: `<strong>(a)</strong> Proved via $2\\sin\\theta\\sin(2k+1)\\theta = \\cos 2k\\theta - \\cos 2(k+1)\\theta$ (see Example 3.3).<br>
+    <strong>(b)</strong> Setting $n = 6$ and $\\theta = \\dfrac{\\pi}{12}$: $\\dfrac{\\sin^2(\\pi/2)}{\\sin(\\pi/12)} = \\dfrac{1}{\\frac{\\sqrt{6}-\\sqrt{2}}{4}} = \\sqrt{6} + \\sqrt{2}$.`,
+    ms: "4M/A (MI proof) + 1M (n = 6, θ = π/12) + 1A (√6 + √2)."
+  },
+  {
+    year: "2010", qno: "Section A · Q4 (5 marks)",
+    question: "Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} \\frac{r + 2}{r(r + 1)2^r} = 1 - \\frac{1}{(n + 1)2^n}$ for all positive integers $n$.",
+    hint: "Combine $1 - \\dfrac{1}{(k+1)2^k} + \\dfrac{k+3}{(k+1)(k+2)2^{k+1}}$ over $(k+1)(k+2)2^{k+1}$ and simplify $2(k+2) - (k+3) = k + 1$.",
+    svg: svgMIChain("Base (n = 1): 3 / (1·2·2) = 3/4 = 1 − 1/(2·2)", "Assume S_k = 1 − 1 / [(k + 1)2^k]", "S_{k+1} = 1 − [2(k+2) − (k+3)] / [(k+1)(k+2)2^(k+1)]"),
+    caption: "HKCEE 2010 Add. Math Q4: Rational-Exponential Telescoping MI",
+    solution: `For $n = 1$, $\\text{L.H.S.} = \\dfrac{3}{4} = 1 - \\dfrac{1}{4} = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = 1 - \\dfrac{1}{(k+1)2^k} + \\dfrac{k+3}{(k+1)(k+2)2^{k+1}} = 1 - \\dfrac{2(k+2) - (k+3)}{(k+1)(k+2)2^{k+1}} = 1 - \\dfrac{k+1}{(k+1)(k+2)2^{k+1}} = 1 - \\dfrac{1}{(k+2)2^{k+1}}$. By MI, true for all $n \\in \\mathbf{Z}^+$.`,
+    ms: "1M (Base) + 1M (Hypothesis) + 2M (algebraic simplification) + 1A (Conclusion)."
+  },
+  {
+    year: "2011", qno: "Section A · Q5 (6 marks)",
+    question: "(a) Prove, by mathematical induction, that $\\displaystyle\\sum_{r=1}^{n} r(r + 1)(r + 2)(r + 3) = \\frac{n(n + 1)(n + 2)(n + 3)(n + 4)}{5}$ for all positive integers $n$.<br>(b) Hence, evaluate $1 \\times 2 \\times 3 \\times 4 + 2 \\times 3 \\times 4 \\times 5 + \\cdots + 10 \\times 11 \\times 12 \\times 13$.",
+    hint: "In (a), factor out $\\dfrac{(k+1)(k+2)(k+3)(k+4)}{5}$. In (b), set $n = 10$.",
+    svg: svgMIChain("Base (n = 1): 1·2·3·4 = 24 = 1·2·3·4·5 / 5", "Assume S_k = k(k+1)(k+2)(k+3)(k+4)/5", "S_{k+1} = (k+1)(k+2)(k+3)(k+4)(k+5)/5"),
+    caption: "HKCEE 2011 Add. Math Q5: Quadruple-Product Series MI",
+    solution: `<strong>(a)</strong> For $n = 1$, $\\text{L.H.S.} = 24 = \\text{R.H.S.}$ Assume true for $n = k$. For $n = k + 1$:<br>
+    $\\text{L.H.S.} = \\dfrac{k(k+1)(k+2)(k+3)(k+4)}{5} + (k+1)(k+2)(k+3)(k+4) = \\dfrac{(k+1)(k+2)(k+3)(k+4)(k+5)}{5}$. By MI, true for all $n \\in \\mathbf{Z}^+$.<br>
+    <strong>(b)</strong> Setting $n = 10$: $\\dfrac{10 \\times 11 \\times 12 \\times 13 \\times 14}{5} = 48048$.`,
+    ms: "4M/A (MI proof) + 1M (n = 10) + 1A (48048)."
+  }
+];
+
+// ==================== RENDER CARDS WITH SIDE-BY-SIDE SVG ====================
+function createToggleCard(item, showYearTag = false) {
+  const div = document.createElement("div");
+  div.className = "item-card";
+  const badges = showYearTag
+    ? `<span class="badge ui-sans">${item.year} · ${item.qno}</span>` + (item.tags ? item.tags.map(t => `<span class="badge badge-teal ui-sans">${t}</span>`).join("") : "")
+    : `<span class="badge ui-sans">${item.id || ""} · ${item.level}</span>`;
+
+  div.innerHTML = `
+    <div class="q-layout">
+      <div class="q-main">
+        <div class="item-meta">${badges}</div>
+        ${item.title ? `<h4 style="margin-bottom:0.45rem;font-size:1.05rem;">${item.title}</h4>` : ""}
+        <div style="font-size:1.02rem;">${item.question}</div>
+        <div class="toggle-row ui-sans">
+          <button class="btn" onclick="togglePanel(this, 'hint')">Show Hint</button>
+          <button class="btn btn-primary" onclick="togglePanel(this, 'sol')">Full Solution</button>
+          ${item.ms ? `<button class="btn" onclick="togglePanel(this, 'ms')">Marking Scheme</button>` : ""}
+        </div>
+        <div class="panel hint"><strong>Hint:</strong> ${item.hint}</div>
+        <div class="panel sol"><strong>Full Solution:</strong><br>${item.solution}</div>
+        ${item.ms ? `<div class="panel ms"><strong>Marking Scheme:</strong> <span class="ms-tag">${item.ms}</span></div>` : ""}
+      </div>
+      <div class="q-diagram-box">
+        ${item.svg}
+        <div class="q-caption">${item.caption || ""}</div>
+      </div>
+    </div>
+  `;
+  return div;
+}
+
+function togglePanel(btn, cls) {
+  const card = btn.closest(".item-card");
+  const panel = card.querySelector(`.panel.${cls}`);
+  panel.classList.toggle("open");
+}
+
+function renderAllLists() {
+  const exC = document.getElementById("examplesContainer");
+  examplesData.forEach(item => exC.appendChild(createToggleCard(item, false)));
+
+  const prC = document.getElementById("exercisesContainer");
+  exercisesData.forEach(item => prC.appendChild(createToggleCard(item, false)));
+
+  const dseYearSel = document.getElementById("dseYearFilter");
+  dseMIData.forEach(d => {
+    const opt = document.createElement("option");
+    opt.value = d.year; opt.textContent = d.year;
+    dseYearSel.appendChild(opt);
+  });
+
+  const ceYearSel = document.getElementById("ceYearFilter");
+  ceMIData.forEach(d => {
+    const opt = document.createElement("option");
+    opt.value = d.year; opt.textContent = d.year;
+    ceYearSel.appendChild(opt);
+  });
+
+  filterDSE();
+  filterCE();
+}
+
+function filterDSE() {
+  const y = document.getElementById("dseYearFilter").value;
+  const t = document.getElementById("dseTagFilter").value;
+  const c = document.getElementById("dseContainer");
+  c.innerHTML = "";
+  dseMIData
+    .filter(d => (y === "ALL" || d.year === y) && (t === "ALL" || d.tags.includes(t)))
+    .forEach(item => c.appendChild(createToggleCard(item, true)));
+  rerenderMath(c);
+}
+
+function filterCE() {
+  const y = document.getElementById("ceYearFilter").value;
+  const c = document.getElementById("ceContainer");
+  c.innerHTML = "";
+  ceMIData
+    .filter(d => y === "ALL" || d.year === y)
+    .forEach(item => c.appendChild(createToggleCard(item, true)));
+  rerenderMath(c);
+}
+
+document.getElementById("dseYearFilter").addEventListener("change", filterDSE);
+document.getElementById("dseTagFilter").addEventListener("change", filterDSE);
+document.getElementById("ceYearFilter").addEventListener("change", filterCE);
+
+// ==================== LAB 2.1: DOMINO CHAIN REACTION ====================
+let lab1WaveStep = 8;
+function renderLab1() {
+  const baseOk = document.getElementById("lab1Base").checked;
+  const stepOk = document.getElementById("lab1Step").checked;
+  const brk = parseInt(document.getElementById("lab1Break").value, 10);
+  const svg = document.getElementById("svgLab1");
+  let html = "";
+  let fallenCount = 0;
+
+  for (let i = 1; i <= 8; i++) {
+    let falls = false;
+    if (i === 1) {
+      falls = baseOk && lab1WaveStep >= 1;
+    } else {
+      const prevFalls = (i - 1 <= fallenCount);
+      const linkIntact = stepOk && (brk !== i - 1);
+      falls = prevFalls && linkIntact && lab1WaveStep >= i;
+    }
+    if (falls) fallenCount = i;
+
+    const x = 35 + (i - 1) * 60;
+    const fill = falls ? "#0d9488" : (i === 1 && !baseOk ? "#dc2626" : "#1d4ed8");
+    const transform = falls ? `transform="rotate(26 ${x + 12} 125)"` : "";
+    html += `
+      <g ${transform}>
+        <rect x="${x}" y="42" width="24" height="83" rx="4" fill="${fill}" stroke="#0f172a" stroke-width="1.2"/>
+        <text x="${x + 12}" y="88" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="13" fill="#ffffff" font-weight="bold">P(${i})</text>
+      </g>
+    `;
+    if (i < 8) {
+      const broken = (!stepOk) || (brk === i);
+      const ax = x + 31;
+      html += broken
+        ? `<text x="${ax + 11}" y="86" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#dc2626" font-weight="bold">✕</text>`
+        : `<path d="M ${ax} 82 L ${ax + 18} 82" stroke="#475569" stroke-width="1.8"/><polygon points="${ax+18},79 ${ax+18},85 ${ax+23},82" fill="#475569"/>`;
+    }
+  }
+  svg.innerHTML = html;
+
+  const verdict = document.getElementById("lab1Verdict");
+  if (!baseOk) {
+    verdict.style.color = "#dc2626";
+    verdict.textContent = "Result: Base Case P(1) is False — the induction chain never starts (0 propositions proved).";
+  } else if (!stepOk) {
+    verdict.style.color = "#d97706";
+    verdict.textContent = "Result: Only P(1) holds; without P(k) ⇒ P(k+1), P(2), P(3), … do not follow.";
+  } else if (brk > 0) {
+    verdict.style.color = "#d97706";
+    verdict.textContent = `Result: Chain halts at P(${brk}) because P(${brk}) ⇏ P(${brk+1}).`;
+  } else {
+    verdict.style.color = "#0d9488";
+    verdict.textContent = "Result: Both P(1) and ∀k [P(k) ⇒ P(k+1)] hold — P(n) is proved for ALL positive integers n!";
+  }
+}
+document.getElementById("lab1Base").addEventListener("change", () => { lab1WaveStep = 8; renderLab1(); });
+document.getElementById("lab1Step").addEventListener("change", () => { lab1WaveStep = 8; renderLab1(); });
+document.getElementById("lab1Break").addEventListener("change", () => { lab1WaveStep = 8; renderLab1(); });
+document.getElementById("lab1Run").addEventListener("click", () => {
+  lab1WaveStep = 0;
+  renderLab1();
+  const timer = setInterval(() => {
+    lab1WaveStep++;
+    renderLab1();
+    if (lab1WaveStep >= 8) clearInterval(timer);
+  }, 140);
+});
+
+// ==================== LAB 2.2: GEOMETRIC INDUCTION VISUALIZER ====================
+function updateLab2() {
+  const mode = document.getElementById("lab2Series").value;
+  const n = parseInt(document.getElementById("lab2N").value, 10);
+  document.getElementById("lab2NVal").textContent = n;
+  const svg = document.getElementById("svgLab2");
+  const alg = document.getElementById("lab2Algebra");
+  let cells = "";
+
+  if (mode === "odd") {
+    const size = Math.min(24, Math.floor(190 / n));
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const isLastLayer = (r === n - 1 || c === n - 1);
+        const fill = isLastLayer ? "#0d9488" : "#1d4ed8";
+        cells += `<rect x="${40 + c * size}" y="${30 + r * size}" width="${size - 2}" height="${size - 2}" rx="3" fill="${fill}"/>`;
+      }
+    }
+    svg.innerHTML = cells + `<text x="180" y="228" text-anchor="middle" font-family="Times New Roman, serif" font-size="13.5" fill="#0f172a">Teal L-gnomon adds 2n − 1 = ${2*n - 1} squares ⇒ Total = ${n}² = ${n*n}</text>`;
+    alg.innerHTML = `
+      <h4>Inductive Step Algebra ($k = ${n-1} \\to k+1 = ${n}$)</h4>
+      <p><strong>Previous Square $P(${n-1})$:</strong> $(${n-1})^2 = ${(n-1)*(n-1)}$</p>
+      <p><strong>New Layer $(2n - 1)$:</strong> $2(${n}) - 1 = ${2*n - 1}$</p>
+      <p><strong>Combined:</strong> $(n-1)^2 + (2n-1) = n^2 = ${n*n}$</p>
+    `;
+  } else if (mode === "tri") {
+    const size = Math.min(24, Math.floor(190 / n));
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c <= r; c++) {
+        const isLast = (r === n - 1);
+        cells += `<circle cx="${55 + c * size}" cy="${35 + r * size}" r="${size * 0.36}" fill="${isLast ? "#0d9488" : "#1d4ed8"}"/>`;
+      }
+    }
+    svg.innerHTML = cells + `<text x="180" y="228" text-anchor="middle" font-family="Times New Roman, serif" font-size="13.5" fill="#0f172a">Bottom teal row adds n = ${n} dots ⇒ Total = ${n}(${n}+1)/2 = ${n*(n+1)/2}</text>`;
+    alg.innerHTML = `
+      <h4>Triangular Number Induction ($n = ${n}$)</h4>
+      <p>$$\\frac{(n-1)n}{2} + n = \\frac{n(n - 1 + 2)}{2} = \\frac{n(n + 1)}{2} = ${n*(n+1)/2}$$</p>
+    `;
+  } else {
+    const barW = Math.floor(260 / n);
+    for (let k = 1; k <= n; k++) {
+      const h = (k * k / (n * n)) * 165;
+      const x = 45 + (k - 1) * barW;
+      const y = 195 - h;
+      const isLast = (k === n);
+      cells += `<rect x="${x}" y="${y}" width="${barW - 4}" height="${h}" fill="${isLast ? "#0d9488" : "#1d4ed8"}" rx="3"/>`;
+      cells += `<text x="${x + (barW-4)/2}" y="210" text-anchor="middle" font-family="Times New Roman, serif" font-size="12" fill="#0f172a">${k}²</text>`;
+    }
+    const sumSq = n * (n + 1) * (2 * n + 1) / 6;
+    svg.innerHTML = cells + `<text x="180" y="228" text-anchor="middle" font-family="Times New Roman, serif" font-size="13.5" fill="#0f172a">∑_{k=1}^{${n}} k² = ${n}(${n+1})(${2*n+1})/6 = ${sumSq}</text>`;
+    alg.innerHTML = `
+      <h4>Sum of Squares Induction ($n = ${n}$)</h4>
+      <p>$$\\sum_{k=1}^{${n}} k^2 = \\frac{${n}(${n}+1)(2\\cdot${n}+1)}{6} = ${sumSq}$$</p>
+    `;
+  }
+  rerenderMath(alg);
+}
+document.getElementById("lab2Series").addEventListener("change", updateLab2);
+document.getElementById("lab2N").addEventListener("input", updateLab2);
+
+// ==================== LAB 2.3: INDUCTIVE PROOF STEPPER ====================
+function updateLab3() {
+  const arc = document.getElementById("lab3Archetype").value;
+  const stage = parseInt(document.getElementById("lab3Stage").value, 10);
+  document.getElementById("lab3StageVal").textContent = `${stage} / 5`;
+  const scripts = {
+    sum: [
+      "<strong>Stage 1 (Base Case $n = 1$):</strong> $\\text{L.H.S.} = 1(1+1) = 2$; $\\text{R.H.S.} = \\dfrac{1(2)(3)}{3} = 2$. Hence $P(1)$ is true.",
+      "<strong>Stage 2 (Inductive Hypothesis):</strong> Assume $\\displaystyle\\sum_{r=1}^{k} r(r+1) = \\frac{k(k+1)(k+2)}{3}$ for some positive integer $k$.",
+      "<strong>Stage 3 (Split $(k+1)$-th Term):</strong> $\\displaystyle\\sum_{r=1}^{k+1} r(r+1) = \\frac{k(k+1)(k+2)}{3} + (k+1)(k+2)$.",
+      "<strong>Stage 4 (Factorize Common Terms):</strong> $= \\dfrac{(k+1)(k+2)(k + 3)}{3} = \\dfrac{(k+1)((k+1)+1)((k+1)+2)}{3}$.",
+      "<strong>Stage 5 (Conclusion):</strong> By the principle of mathematical induction, $P(n)$ is true for all positive integers $n$."
+    ],
+    div: [
+      "<strong>Stage 1 (Base Case $n = 1$):</strong> $7^1 + 3(1) - 1 = 9 = 9(1)$, which is divisible by $9$.",
+      "<strong>Stage 2 (Inductive Hypothesis):</strong> Assume $7^k + 3k - 1 = 9M$ for some $k \\in \\mathbf{Z}^+$ and $M \\in \\mathbf{Z}$, so $7^k = 9M - 3k + 1$.",
+      "<strong>Stage 3 (Substitute $7^k$ into $n = k + 1$):</strong> $7^{k+1} + 3(k+1) - 1 = 7(9M - 3k + 1) + 3k + 2$.",
+      "<strong>Stage 4 (Extract Factor $9$):</strong> $= 63M - 18k + 9 = 9(7M - 2k + 1)$, which is a multiple of $9$.",
+      "<strong>Stage 5 (Conclusion):</strong> By the principle of mathematical induction, $9 \\mid (7^n + 3n - 1)$ for all $n \\in \\mathbf{Z}^+$."
+    ],
+    mat: [
+      "<strong>Stage 1 (Base Case $n = 1$):</strong> $\\text{R.H.S.} = \\begin{pmatrix} 2^1 & 2^1 - 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix} = \\mathbf{A}^1$.",
+      "<strong>Stage 2 (Inductive Hypothesis):</strong> Assume $\\mathbf{A}^k = \\begin{pmatrix} 2^k & 2^k - 1 \\\\ 0 & 1 \\end{pmatrix}$ for some $k \\in \\mathbf{Z}^+$.",
+      "<strong>Stage 3 (Matrix Product $\\mathbf{A}^{k+1} = \\mathbf{A}^k \\mathbf{A}$):</strong> $\\mathbf{A}^{k+1} = \\begin{pmatrix} 2^k & 2^k - 1 \\\\ 0 & 1 \\end{pmatrix} \\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix}$.",
+      "<strong>Stage 4 (Simplify Entries):</strong> $= \\begin{pmatrix} 2^{k+1} & 2^k + 2^k - 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 2^{k+1} & 2^{k+1} - 1 \\\\ 0 & 1 \\end{pmatrix}$.",
+      "<strong>Stage 5 (Conclusion):</strong> By the principle of mathematical induction, the matrix formula holds for all $n \\in \\mathbf{Z}^+$."
+    ],
+    trig: [
+      "<strong>Stage 1 (Base Case $n = 1$):</strong> $\\text{L.H.S.} = \\cos\\theta$; $\\text{R.H.S.} = \\dfrac{\\sin 2\\theta}{2\\sin\\theta} = \\cos\\theta$.",
+      "<strong>Stage 2 (Inductive Hypothesis):</strong> Assume $\\displaystyle\\sum_{r=1}^{k} \\cos(2r-1)\\theta = \\frac{\\sin 2k\\theta}{2\\sin\\theta}$ for some $k \\in \\mathbf{Z}^+$.",
+      "<strong>Stage 3 (Add $(k+1)$-th Term):</strong> $\\text{L.H.S.} = \\dfrac{\\sin 2k\\theta + 2\\sin\\theta\\cos(2k+1)\\theta}{2\\sin\\theta}$.",
+      "<strong>Stage 4 (Product-to-Sum):</strong> $= \\dfrac{\\sin 2k\\theta + \\sin 2(k+1)\\theta - \\sin 2k\\theta}{2\\sin\\theta} = \\dfrac{\\sin 2(k+1)\\theta}{2\\sin\\theta}$.",
+      "<strong>Stage 5 (Conclusion):</strong> By the principle of mathematical induction, the identity holds for all $n \\in \\mathbf{Z}^+$."
+    ]
+  };
+  const out = document.getElementById("lab3Output");
+  out.innerHTML = scripts[arc].slice(0, stage).map(s => `<p style="margin-bottom:0.5rem;">${s}</p>`).join("");
+  rerenderMath(out);
+}
+document.getElementById("lab3Archetype").addEventListener("change", updateLab3);
+document.getElementById("lab3Stage").addEventListener("input", updateLab3);
+
+// ==================== LAB 2.4: DIVISIBILITY TABLE ====================
+function updateLab4() {
+  const d = document.getElementById("lab4Div").value;
+  const out = document.getElementById("lab4Output");
+  let rows = [], identity = "";
+  if (d === "9") {
+    for (let n = 1; n <= 5; n++) { const v = Math.pow(7, n) + 3 * n - 1; rows.push([n, v, v / 9]); }
+    identity = "$$F(k+1) - 7F(k) = (7^{k+1} + 3k + 2) - 7(7^k + 3k - 1) = -18k + 9 = 9(1 - 2k)$$";
+  } else if (d === "8") {
+    for (let n = 1; n <= 5; n++) { const v = Math.pow(3, 2 * n) - 1; rows.push([n, v, v / 8]); }
+    identity = "$$F(k+1) - 9F(k) = (3^{2k+2} - 1) - 9(3^{2k} - 1) = 8$$";
+  } else if (d === "13") {
+    for (let n = 1; n <= 5; n++) { const v = Math.pow(4, 2 * n + 1) + Math.pow(3, n + 2); rows.push([n, v, v / 13]); }
+    identity = "$$F(k+1) - 3F(k) = 16 \\cdot 4^{2k+1} + 3 \\cdot 3^{k+2} - 3(4^{2k+1} + 3^{k+2}) = 13 \\cdot 4^{2k+1}$$";
+  } else {
+    for (let n = 1; n <= 5; n++) { const v = n * n * n + 5 * n; rows.push([n, v, v / 6]); }
+    identity = "$$F(k+1) - F(k) = 3k^2 + 3k + 6 = 3k(k + 1) + 6 \\quad (\\text{divisible by } 6 \\text{ since } 2 \\mid k(k+1))$$";
+  }
+  out.innerHTML = `
+    <table>
+      <thead><tr><th>$n$</th><th>$F(n)$</th><th>Quotient $F(n) / ${d}$</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]} (Exact Integer)</td></tr>`).join("")}</tbody>
+    </table>
+    <div class="card"><strong>Key Inductive Step Decomposition:</strong>${identity}</div>
+  `;
+  rerenderMath(out);
+}
+document.getElementById("lab4Div").addEventListener("change", updateLab4);
+
+// ==================== LAB 2.5: MATRIX POWER EXPLORER ====================
+function updateLab5() {
+  const n = parseInt(document.getElementById("lab5N").value, 10);
+  document.getElementById("lab5NVal").textContent = n;
+  const out = document.getElementById("lab5Output");
+  out.innerHTML = `
+    <p><strong>For $n = ${n}$:</strong></p>
+    $$\\mathbf{A}^{${n}} = \\begin{pmatrix} ${2*n + 1} & ${-4*n} \\\\ ${n} & ${1 - 2*n} \\end{pmatrix}$$
+    <p><strong>Inductive Transition ($n = ${n} \\to ${n+1}$):</strong></p>
+    $$\\mathbf{A}^{${n+1}} = \\begin{pmatrix} ${2*n + 1} & ${-4*n} \\\\ ${n} & ${1 - 2*n} \\end{pmatrix} \\begin{pmatrix} 3 & -4 \\\\ 1 & -1 \\end{pmatrix} = \\begin{pmatrix} ${2*(n+1) + 1} & ${-4*(n+1)} \\\\ ${n+1} & ${1 - 2*(n+1)} \\end{pmatrix}$$
+  `;
+  rerenderMath(out);
+}
+document.getElementById("lab5N").addEventListener("input", updateLab5);
+
+// ==================== LAB 2.6: TWO-STEP RECURRENCE & STRONG MI ====================
+function updateLab6() {
+  const rec = document.getElementById("lab6Rec").value;
+  const k = parseInt(document.getElementById("lab6K").value, 10);
+  document.getElementById("lab6KVal").textContent = k;
+  const out = document.getElementById("lab6Output");
+
+  if (rec === "r1") {
+    const f = n => Math.pow(2, n) + 1;
+    out.innerHTML = `
+      <p><strong>Two-Step Base Verification:</strong> $a_1 = 2^1 + 1 = 3$, $\\;a_2 = 2^2 + 1 = 5$.</p>
+      <p><strong>Inductive Step ($k = ${k},\\; k+1 = ${k+1} \\implies k+2 = ${k+2}$):</strong></p>
+      $$a_{${k+2}} = 3a_{${k+1}} - 2a_{${k}} = 3(${f(k+1)}) - 2(${f(k)}) = ${3*f(k+1) - 2*f(k)} = 2^{${k+2}} + 1$$
+    `;
+  } else if (rec === "r2") {
+    const f = n => Math.pow(2, n) + Math.pow(3, n);
+    out.innerHTML = `
+      <p><strong>Two-Step Base Verification:</strong> $a_1 = 2^1 + 3^1 = 5$, $\\;a_2 = 2^2 + 3^2 = 13$.</p>
+      <p><strong>Inductive Step ($k = ${k},\\; k+1 = ${k+1} \\implies k+2 = ${k+2}$):</strong></p>
+      $$a_{${k+2}} = 5a_{${k+1}} - 6a_{${k}} = 5(${f(k+1)}) - 6(${f(k)}) = ${5*f(k+1) - 6*f(k)} = 2^{${k+2}} + 3^{${k+2}}$$
+    `;
+  } else {
+    const f = n => n * Math.pow(2, n);
+    out.innerHTML = `
+      <p><strong>Two-Step Base Verification:</strong> $a_1 = 1 \\cdot 2^1 = 2$, $\\;a_2 = 2 \\cdot 2^2 = 8$.</p>
+      <p><strong>Inductive Step ($k = ${k},\\; k+1 = ${k+1} \\implies k+2 = ${k+2}$):</strong></p>
+      $$a_{${k+2}} = 4a_{${k+1}} - 4a_{${k}} = 4(${f(k+1)}) - 4(${f(k)}) = ${4*f(k+1) - 4*f(k)} = ${k+2} \\cdot 2^{${k+2}}$$
+    `;
+  }
+  rerenderMath(out);
+}
+document.getElementById("lab6Rec").addEventListener("change", updateLab6);
+document.getElementById("lab6K").addEventListener("input", updateLab6);
+
+// ==================== LAB 2.7: SERIES CLOSED-FORM CONJECTURE ====================
+function updateLab7() {
+  const s = document.getElementById("lab7Series").value;
+  const out = document.getElementById("lab7Output");
+  const info = {
+    f1: `
+      <p><strong>Partial Sums:</strong> $S(1) = 6,\\; S(2) = 30,\\; S(3) = 90,\\; S(4) = 210$.</p>
+      <p><strong>Closed-Form Conjecture:</strong> $\\displaystyle\\sum_{r=1}^{n} r(r+1)(r+2) = \\frac{n(n+1)(n+2)(n+3)}{4}$.</p>
+      <p><strong>Inductive Step:</strong> $\\dfrac{k(k+1)(k+2)(k+3)}{4} + (k+1)(k+2)(k+3) = \\dfrac{(k+1)(k+2)(k+3)(k+4)}{4}$.</p>
+    `,
+    f2: `
+      <p><strong>Partial Sums:</strong> $S(1) = 1,\\; S(2) = 10,\\; S(3) = 35,\\; S(4) = 84$.</p>
+      <p><strong>Closed-Form Conjecture:</strong> $\\displaystyle\\sum_{r=1}^{n} (2r-1)^2 = \\frac{n(2n-1)(2n+1)}{3}$.</p>
+      <p><strong>Inductive Step:</strong> $\\dfrac{k(2k-1)(2k+1)}{3} + (2k+1)^2 = \\dfrac{(2k+1)(2k^2+5k+3)}{3} = \\dfrac{(k+1)(2k+1)(2k+3)}{3}$.</p>
+    `,
+    f3: `
+      <p><strong>Partial Sums:</strong> $S(1) = 2,\\; S(2) = 10,\\; S(3) = 34,\\; S(4) = 98$.</p>
+      <p><strong>Closed-Form Conjecture:</strong> $\\displaystyle\\sum_{r=1}^{n} r \\cdot 2^r = (n - 1)2^{n+1} + 2$.</p>
+      <p><strong>Inductive Step:</strong> $(k - 1)2^{k+1} + 2 + (k + 1)2^{k+1} = 2k \\cdot 2^{k+1} + 2 = k \\cdot 2^{k+2} + 2$.</p>
+    `,
+    f4: `
+      <p><strong>Partial Sums:</strong> $S(1) = \\dfrac{1}{6},\\; S(2) = \\dfrac{5}{24},\\; S(3) = \\dfrac{9}{40},\\; S(4) = \\dfrac{7}{30}$.</p>
+      <p><strong>Closed-Form Conjecture:</strong> $\\displaystyle\\sum_{r=1}^{n} \\frac{1}{r(r+1)(r+2)} = \\frac{n(n+3)}{4(n+1)(n+2)}$.</p>
+      <p><strong>Inductive Step:</strong> $\\dfrac{k(k+3)}{4(k+1)(k+2)} + \\dfrac{1}{(k+1)(k+2)(k+3)} = \\dfrac{(k+1)(k+4)}{4(k+2)(k+3)}$.</p>
+    `
+  };
+  out.innerHTML = info[s];
+  rerenderMath(out);
+}
+document.getElementById("lab7Series").addEventListener("change", updateLab7);
+
+// ==================== LAB 2.8: INTERACTIVE EXAM PITFALL DIAGNOSTIC ====================
+function renderLab8() {
+  const qs = [
+    {
+      q: "Q1 (Inductive Hypothesis Phrasing): Which statement earns full credit in the HKDSE M2 Inductive Hypothesis?",
+      opts: [
+        "Assume P(k) is true for all positive integers k.",
+        "Assume P(k) is true for some positive integer k.",
+        "Let n = k, therefore P(k) = P(k+1)."
+      ],
+      ans: 1,
+      exp: "Assuming P(k) for ALL k begs the question (circular reasoning). Always state 'for some positive integer k'."
+    },
+    {
+      q: "Q2 (Divisibility Proof Rigor): After factoring 7^{k+1} + 3(k+1) − 1 = 9(7M − 2k + 1), what must be explicitly stated for the accuracy mark?",
+      opts: [
+        "State that 7M − 2k + 1 is an integer (since M and k are integers).",
+        "Substitute M = 1 to verify.",
+        "Divide both sides by 9."
+      ],
+      ans: 0,
+      exp: "In HKEAA marking schemes, explicitly stating that the quotient 7M − 2k + 1 is an integer is required before concluding divisibility by 9."
+    },
+    {
+      q: "Q3 (Two-Step Recurrence MI): If a sequence satisfies u_{n+2} = 5u_{n+1} − 6u_n, how many base cases must be checked?",
+      opts: [
+        "Only n = 1.",
+        "Both n = 1 and n = 2.",
+        "n = 1, n = 2, and n = 3."
+      ],
+      ans: 1,
+      exp: "Because u_{k+2} depends on both u_{k+1} and u_k, the chain requires both P(1) and P(2) to be verified in the Base Step."
+    }
+  ];
+  const container = document.getElementById("lab8Quiz");
+  container.innerHTML = qs.map((item, qi) => `
+    <div class="card" style="margin-bottom:0.85rem;">
+      <p><strong>${item.q}</strong></p>
+      ${item.opts.map((o, oi) => `<button class="quiz-opt ui-sans" onclick="checkQuiz(this, ${qi}, ${oi}, ${item.ans})">${o}</button>`).join("")}
+      <p id="qexp-${qi}" style="margin-top:0.45rem; font-size:0.92rem; color:var(--accent); display:none;">${item.exp}</p>
+    </div>
+  `).join("");
+}
+function checkQuiz(btn, qi, oi, ans) {
+  const card = btn.closest(".card");
+  card.querySelectorAll(".quiz-opt").forEach((b, idx) => {
+    b.classList.remove("correct", "wrong");
+    if (idx === ans) b.classList.add("correct");
+    else if (idx === oi) b.classList.add("wrong");
+  });
+  document.getElementById(`qexp-${qi}`).style.display = "block";
+}
+
+// ==================== THEME & PROGRESS ====================
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute("data-theme") === "dark";
+  html.setAttribute("data-theme", isDark ? "light" : "dark");
+  document.getElementById("themeToggle").textContent = isDark ? "Dark Mode" : "Light Mode";
+});
+
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById("progressBar").style.width = pct + "%";
+});
+
+function rerenderMath(el) {
+  if (window.renderMathInElement) {
+    renderMathInElement(el || document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ]
+    });
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderAllLists();
+  renderLab1();
+  updateLab2();
+  updateLab3();
+  updateLab4();
+  updateLab5();
+  updateLab6();
+  updateLab7();
+  renderLab8();
+  setTimeout(() => rerenderMath(document.body), 250);
+});
+</script>
+</body>
+</html>
